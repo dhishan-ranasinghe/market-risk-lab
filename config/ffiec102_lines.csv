@@ -1,0 +1,33 @@
+line_no,item_code,item_name,unit,measure_type,component
+1,MRRRS298,Previous day's VaR-based measure,usd_thousands,point_in_time,
+2,MRRRS299,Average VaR-based measure over the preceding 60 business days,usd_thousands,average,
+3,MRRRS300,Multiplication factor (3.00 or higher; set by backtesting),factor,point_in_time,
+4,MRRRS301,VaR-based capital requirement: greater of line 1 or line 2 x line 3,usd_thousands,point_in_time,var
+5,MRRRS302,Most recent stressed VaR-based measure,usd_thousands,point_in_time,
+6,MRRRS303,Line 3 x average stressed VaR-based measure over the preceding 12 weeks,usd_thousands,average,
+7,MRRRS304,Stressed VaR-based capital requirement: greater of line 5 or line 6,usd_thousands,point_in_time,svar
+14,MRRRS311,Standardized specific risk add-ons (lines 8 + 9 + 10),usd_thousands,point_in_time,specific_risk
+18,MRRRS315,Incremental risk capital requirement: greater of line 16 or line 17,usd_thousands,point_in_time,incremental_risk
+48,MRRRS341,Comprehensive risk capital requirement after model approval: greater of line 46 or line 47,usd_thousands,point_in_time,comprehensive_risk
+54,MRRRS345,De minimis and additional capital requirements (line 52 + line 53),usd_thousands,point_in_time,other
+55,MRRRS581,Standardized market risk-weighted assets,usd_thousands,point_in_time,
+56,MRRRS347,Advanced market risk-weighted assets,usd_thousands,point_in_time,
+M.1,MRRRS348,Previous day's VaR: interest rate positions,usd_thousands,point_in_time,
+M.2,MRRRS349,Previous day's VaR: debt positions,usd_thousands,point_in_time,
+M.3,MRRRS350,Previous day's VaR: equity positions,usd_thousands,point_in_time,
+M.4,MRRRS351,Previous day's VaR: foreign exchange positions,usd_thousands,point_in_time,
+M.5,MRRRS352,Previous day's VaR: commodity and other positions,usd_thousands,point_in_time,
+M.6,MRRRS353,Previous day's modeled specific risk not in M.1-M.5,usd_thousands,point_in_time,
+M.7,MRRRS354,Line 3 x 60-day average VaR: interest rate positions,usd_thousands,average,
+M.8,MRRRS355,Line 3 x 60-day average VaR: debt positions,usd_thousands,average,
+M.9,MRRRS356,Line 3 x 60-day average VaR: equity positions,usd_thousands,average,
+M.10,MRRRS357,Line 3 x 60-day average VaR: foreign exchange positions,usd_thousands,average,
+M.11,MRRRS358,Line 3 x 60-day average VaR: commodity and other positions,usd_thousands,average,
+M.12,MRRRS359,Line 3 x 60-day average modeled specific risk not in M.7-M.11,usd_thousands,average,
+M.13,MRRRS360,Trading days with a profit in the quarter,count,quarter,
+M.14,MRRRS361,Trading days with a loss in the quarter,count,quarter,
+M.15,MRRRS362,Backtesting exceptions in the quarter (loss above that day's VaR),count,quarter,
+M.16,MRRRS363,Largest ratio of a daily trading loss to that day's VaR (percent),percent,quarter,
+M.17,MRRRS364,Second largest ratio of a daily trading loss to that day's VaR (percent),percent,quarter,
+M.18,MRRRS365,Third largest ratio of a daily trading loss to that day's VaR (percent),percent,quarter,
+M.19,MRRRS366,Start date of the stress period used for stressed VaR,date,point_in_time,
