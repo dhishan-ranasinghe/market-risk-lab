@@ -1,0 +1,257 @@
+rssd_id,report_date,line_no,item_code,item_name,unit,measure_type,component,value,value_date,source_file,source_row
+1073757,2024-12-31,1,MRRRS298,Previous day's VaR-based measure,usd_thousands,point_in_time,,254705,,FFIEC102_1073757_20241231.csv,16
+1073757,2024-12-31,2,MRRRS299,Average VaR-based measure over the preceding 60 business days,usd_thousands,average,,201816,,FFIEC102_1073757_20241231.csv,17
+1073757,2024-12-31,3,MRRRS300,Multiplication factor (3.00 or higher; set by backtesting),factor,point_in_time,,3.00,,FFIEC102_1073757_20241231.csv,18
+1073757,2024-12-31,4,MRRRS301,VaR-based capital requirement: greater of line 1 or line 2 x line 3,usd_thousands,point_in_time,var,605448,,FFIEC102_1073757_20241231.csv,19
+1073757,2024-12-31,5,MRRRS302,Most recent stressed VaR-based measure,usd_thousands,point_in_time,,410395,,FFIEC102_1073757_20241231.csv,20
+1073757,2024-12-31,6,MRRRS303,Line 3 x average stressed VaR-based measure over the preceding 12 weeks,usd_thousands,average,,1101545,,FFIEC102_1073757_20241231.csv,21
+1073757,2024-12-31,7,MRRRS304,Stressed VaR-based capital requirement: greater of line 5 or line 6,usd_thousands,point_in_time,svar,1101545,,FFIEC102_1073757_20241231.csv,22
+1073757,2024-12-31,14,MRRRS311,Standardized specific risk add-ons (lines 8 + 9 + 10),usd_thousands,point_in_time,specific_risk,3141410,,FFIEC102_1073757_20241231.csv,29
+1073757,2024-12-31,18,MRRRS315,Incremental risk capital requirement: greater of line 16 or line 17,usd_thousands,point_in_time,incremental_risk,388574,,FFIEC102_1073757_20241231.csv,33
+1073757,2024-12-31,48,MRRRS341,Comprehensive risk capital requirement after model approval: greater of line 46 or line 47,usd_thousands,point_in_time,comprehensive_risk,221121,,FFIEC102_1073757_20241231.csv,57
+1073757,2024-12-31,54,MRRRS345,De minimis and additional capital requirements (line 52 + line 53),usd_thousands,point_in_time,other,410130,,FFIEC102_1073757_20241231.csv,63
+1073757,2024-12-31,55,MRRRS581,Standardized market risk-weighted assets,usd_thousands,point_in_time,,73352850,,FFIEC102_1073757_20241231.csv,64
+1073757,2024-12-31,56,MRRRS347,Advanced market risk-weighted assets,usd_thousands,point_in_time,,73352850,,FFIEC102_1073757_20241231.csv,65
+1073757,2024-12-31,M.1,MRRRS348,Previous day's VaR: interest rate positions,usd_thousands,point_in_time,,189336,,FFIEC102_1073757_20241231.csv,66
+1073757,2024-12-31,M.2,MRRRS349,Previous day's VaR: debt positions,usd_thousands,point_in_time,,167717,,FFIEC102_1073757_20241231.csv,67
+1073757,2024-12-31,M.3,MRRRS350,Previous day's VaR: equity positions,usd_thousands,point_in_time,,102027,,FFIEC102_1073757_20241231.csv,68
+1073757,2024-12-31,M.4,MRRRS351,Previous day's VaR: foreign exchange positions,usd_thousands,point_in_time,,69103,,FFIEC102_1073757_20241231.csv,69
+1073757,2024-12-31,M.5,MRRRS352,Previous day's VaR: commodity and other positions,usd_thousands,point_in_time,,29312,,FFIEC102_1073757_20241231.csv,70
+1073757,2024-12-31,M.6,MRRRS353,Previous day's modeled specific risk not in M.1-M.5,usd_thousands,point_in_time,,0,,FFIEC102_1073757_20241231.csv,71
+1073757,2024-12-31,M.7,MRRRS354,Line 3 x 60-day average VaR: interest rate positions,usd_thousands,average,,533243,,FFIEC102_1073757_20241231.csv,72
+1073757,2024-12-31,M.8,MRRRS355,Line 3 x 60-day average VaR: debt positions,usd_thousands,average,,512528,,FFIEC102_1073757_20241231.csv,73
+1073757,2024-12-31,M.9,MRRRS356,Line 3 x 60-day average VaR: equity positions,usd_thousands,average,,226941,,FFIEC102_1073757_20241231.csv,74
+1073757,2024-12-31,M.10,MRRRS357,Line 3 x 60-day average VaR: foreign exchange positions,usd_thousands,average,,144868,,FFIEC102_1073757_20241231.csv,75
+1073757,2024-12-31,M.11,MRRRS358,Line 3 x 60-day average VaR: commodity and other positions,usd_thousands,average,,85720,,FFIEC102_1073757_20241231.csv,76
+1073757,2024-12-31,M.12,MRRRS359,Line 3 x 60-day average modeled specific risk not in M.7-M.11,usd_thousands,average,,0,,FFIEC102_1073757_20241231.csv,77
+1073757,2024-12-31,M.13,MRRRS360,Trading days with a profit in the quarter,count,quarter,,43,,FFIEC102_1073757_20241231.csv,78
+1073757,2024-12-31,M.14,MRRRS361,Trading days with a loss in the quarter,count,quarter,,23,,FFIEC102_1073757_20241231.csv,79
+1073757,2024-12-31,M.15,MRRRS362,Backtesting exceptions in the quarter (loss above that day's VaR),count,quarter,,1,,FFIEC102_1073757_20241231.csv,80
+1073757,2024-12-31,M.16,MRRRS363,Largest ratio of a daily trading loss to that day's VaR (percent),percent,quarter,,128.24,,FFIEC102_1073757_20241231.csv,81
+1073757,2024-12-31,M.17,MRRRS364,Second largest ratio of a daily trading loss to that day's VaR (percent),percent,quarter,,74.80,,FFIEC102_1073757_20241231.csv,82
+1073757,2024-12-31,M.18,MRRRS365,Third largest ratio of a daily trading loss to that day's VaR (percent),percent,quarter,,43.90,,FFIEC102_1073757_20241231.csv,83
+1073757,2024-12-31,M.19,MRRRS366,Start date of the stress period used for stressed VaR,date,point_in_time,,,2019-11-11,FFIEC102_1073757_20241231.csv,84
+1073757,2025-03-31,1,MRRRS298,Previous day's VaR-based measure,usd_thousands,point_in_time,,240703,,FFIEC102_1073757_20250331.csv,16
+1073757,2025-03-31,2,MRRRS299,Average VaR-based measure over the preceding 60 business days,usd_thousands,average,,248533,,FFIEC102_1073757_20250331.csv,17
+1073757,2025-03-31,3,MRRRS300,Multiplication factor (3.00 or higher; set by backtesting),factor,point_in_time,,3.00,,FFIEC102_1073757_20250331.csv,18
+1073757,2025-03-31,4,MRRRS301,VaR-based capital requirement: greater of line 1 or line 2 x line 3,usd_thousands,point_in_time,var,745599,,FFIEC102_1073757_20250331.csv,19
+1073757,2025-03-31,5,MRRRS302,Most recent stressed VaR-based measure,usd_thousands,point_in_time,,605077,,FFIEC102_1073757_20250331.csv,20
+1073757,2025-03-31,6,MRRRS303,Line 3 x average stressed VaR-based measure over the preceding 12 weeks,usd_thousands,average,,1514865,,FFIEC102_1073757_20250331.csv,21
+1073757,2025-03-31,7,MRRRS304,Stressed VaR-based capital requirement: greater of line 5 or line 6,usd_thousands,point_in_time,svar,1514865,,FFIEC102_1073757_20250331.csv,22
+1073757,2025-03-31,14,MRRRS311,Standardized specific risk add-ons (lines 8 + 9 + 10),usd_thousands,point_in_time,specific_risk,3303418,,FFIEC102_1073757_20250331.csv,29
+1073757,2025-03-31,18,MRRRS315,Incremental risk capital requirement: greater of line 16 or line 17,usd_thousands,point_in_time,incremental_risk,388603,,FFIEC102_1073757_20250331.csv,33
+1073757,2025-03-31,48,MRRRS341,Comprehensive risk capital requirement after model approval: greater of line 46 or line 47,usd_thousands,point_in_time,comprehensive_risk,122052,,FFIEC102_1073757_20250331.csv,57
+1073757,2025-03-31,54,MRRRS345,De minimis and additional capital requirements (line 52 + line 53),usd_thousands,point_in_time,other,433692,,FFIEC102_1073757_20250331.csv,63
+1073757,2025-03-31,55,MRRRS581,Standardized market risk-weighted assets,usd_thousands,point_in_time,,81352863,,FFIEC102_1073757_20250331.csv,64
+1073757,2025-03-31,56,MRRRS347,Advanced market risk-weighted assets,usd_thousands,point_in_time,,81056550,,FFIEC102_1073757_20250331.csv,65
+1073757,2025-03-31,M.1,MRRRS348,Previous day's VaR: interest rate positions,usd_thousands,point_in_time,,161370,,FFIEC102_1073757_20250331.csv,66
+1073757,2025-03-31,M.2,MRRRS349,Previous day's VaR: debt positions,usd_thousands,point_in_time,,198190,,FFIEC102_1073757_20250331.csv,67
+1073757,2025-03-31,M.3,MRRRS350,Previous day's VaR: equity positions,usd_thousands,point_in_time,,78078,,FFIEC102_1073757_20250331.csv,68
+1073757,2025-03-31,M.4,MRRRS351,Previous day's VaR: foreign exchange positions,usd_thousands,point_in_time,,54042,,FFIEC102_1073757_20250331.csv,69
+1073757,2025-03-31,M.5,MRRRS352,Previous day's VaR: commodity and other positions,usd_thousands,point_in_time,,32769,,FFIEC102_1073757_20250331.csv,70
+1073757,2025-03-31,M.6,MRRRS353,Previous day's modeled specific risk not in M.1-M.5,usd_thousands,point_in_time,,0,,FFIEC102_1073757_20250331.csv,71
+1073757,2025-03-31,M.7,MRRRS354,Line 3 x 60-day average VaR: interest rate positions,usd_thousands,average,,525410,,FFIEC102_1073757_20250331.csv,72
+1073757,2025-03-31,M.8,MRRRS355,Line 3 x 60-day average VaR: debt positions,usd_thousands,average,,527034,,FFIEC102_1073757_20250331.csv,73
+1073757,2025-03-31,M.9,MRRRS356,Line 3 x 60-day average VaR: equity positions,usd_thousands,average,,240520,,FFIEC102_1073757_20250331.csv,74
+1073757,2025-03-31,M.10,MRRRS357,Line 3 x 60-day average VaR: foreign exchange positions,usd_thousands,average,,180153,,FFIEC102_1073757_20250331.csv,75
+1073757,2025-03-31,M.11,MRRRS358,Line 3 x 60-day average VaR: commodity and other positions,usd_thousands,average,,93617,,FFIEC102_1073757_20250331.csv,76
+1073757,2025-03-31,M.12,MRRRS359,Line 3 x 60-day average modeled specific risk not in M.7-M.11,usd_thousands,average,,0,,FFIEC102_1073757_20250331.csv,77
+1073757,2025-03-31,M.13,MRRRS360,Trading days with a profit in the quarter,count,quarter,,49,,FFIEC102_1073757_20250331.csv,78
+1073757,2025-03-31,M.14,MRRRS361,Trading days with a loss in the quarter,count,quarter,,15,,FFIEC102_1073757_20250331.csv,79
+1073757,2025-03-31,M.15,MRRRS362,Backtesting exceptions in the quarter (loss above that day's VaR),count,quarter,,0,,FFIEC102_1073757_20250331.csv,80
+1073757,2025-03-31,M.16,MRRRS363,Largest ratio of a daily trading loss to that day's VaR (percent),percent,quarter,,19.11,,FFIEC102_1073757_20250331.csv,81
+1073757,2025-03-31,M.17,MRRRS364,Second largest ratio of a daily trading loss to that day's VaR (percent),percent,quarter,,13.73,,FFIEC102_1073757_20250331.csv,82
+1073757,2025-03-31,M.18,MRRRS365,Third largest ratio of a daily trading loss to that day's VaR (percent),percent,quarter,,13.20,,FFIEC102_1073757_20250331.csv,83
+1073757,2025-03-31,M.19,MRRRS366,Start date of the stress period used for stressed VaR,date,point_in_time,,,2019-05-08,FFIEC102_1073757_20250331.csv,84
+1073757,2025-06-30,1,MRRRS298,Previous day's VaR-based measure,usd_thousands,point_in_time,,248804,,FFIEC102_1073757_20250630.csv,16
+1073757,2025-06-30,2,MRRRS299,Average VaR-based measure over the preceding 60 business days,usd_thousands,average,,231002,,FFIEC102_1073757_20250630.csv,17
+1073757,2025-06-30,3,MRRRS300,Multiplication factor (3.00 or higher; set by backtesting),factor,point_in_time,,3.00,,FFIEC102_1073757_20250630.csv,18
+1073757,2025-06-30,4,MRRRS301,VaR-based capital requirement: greater of line 1 or line 2 x line 3,usd_thousands,point_in_time,var,693006,,FFIEC102_1073757_20250630.csv,19
+1073757,2025-06-30,5,MRRRS302,Most recent stressed VaR-based measure,usd_thousands,point_in_time,,429352,,FFIEC102_1073757_20250630.csv,20
+1073757,2025-06-30,6,MRRRS303,Line 3 x average stressed VaR-based measure over the preceding 12 weeks,usd_thousands,average,,1645244,,FFIEC102_1073757_20250630.csv,21
+1073757,2025-06-30,7,MRRRS304,Stressed VaR-based capital requirement: greater of line 5 or line 6,usd_thousands,point_in_time,svar,1645244,,FFIEC102_1073757_20250630.csv,22
+1073757,2025-06-30,14,MRRRS311,Standardized specific risk add-ons (lines 8 + 9 + 10),usd_thousands,point_in_time,specific_risk,3282950,,FFIEC102_1073757_20250630.csv,29
+1073757,2025-06-30,18,MRRRS315,Incremental risk capital requirement: greater of line 16 or line 17,usd_thousands,point_in_time,incremental_risk,175222,,FFIEC102_1073757_20250630.csv,33
+1073757,2025-06-30,48,MRRRS341,Comprehensive risk capital requirement after model approval: greater of line 46 or line 47,usd_thousands,point_in_time,comprehensive_risk,120368,,FFIEC102_1073757_20250630.csv,57
+1073757,2025-06-30,54,MRRRS345,De minimis and additional capital requirements (line 52 + line 53),usd_thousands,point_in_time,other,319875,,FFIEC102_1073757_20250630.csv,63
+1073757,2025-06-30,55,MRRRS581,Standardized market risk-weighted assets,usd_thousands,point_in_time,,77958313,,FFIEC102_1073757_20250630.csv,64
+1073757,2025-06-30,56,MRRRS347,Advanced market risk-weighted assets,usd_thousands,point_in_time,,77699913,,FFIEC102_1073757_20250630.csv,65
+1073757,2025-06-30,M.1,MRRRS348,Previous day's VaR: interest rate positions,usd_thousands,point_in_time,,178062,,FFIEC102_1073757_20250630.csv,66
+1073757,2025-06-30,M.2,MRRRS349,Previous day's VaR: debt positions,usd_thousands,point_in_time,,171294,,FFIEC102_1073757_20250630.csv,67
+1073757,2025-06-30,M.3,MRRRS350,Previous day's VaR: equity positions,usd_thousands,point_in_time,,72391,,FFIEC102_1073757_20250630.csv,68
+1073757,2025-06-30,M.4,MRRRS351,Previous day's VaR: foreign exchange positions,usd_thousands,point_in_time,,86623,,FFIEC102_1073757_20250630.csv,69
+1073757,2025-06-30,M.5,MRRRS352,Previous day's VaR: commodity and other positions,usd_thousands,point_in_time,,25059,,FFIEC102_1073757_20250630.csv,70
+1073757,2025-06-30,M.6,MRRRS353,Previous day's modeled specific risk not in M.1-M.5,usd_thousands,point_in_time,,0,,FFIEC102_1073757_20250630.csv,71
+1073757,2025-06-30,M.7,MRRRS354,Line 3 x 60-day average VaR: interest rate positions,usd_thousands,average,,513804,,FFIEC102_1073757_20250630.csv,72
+1073757,2025-06-30,M.8,MRRRS355,Line 3 x 60-day average VaR: debt positions,usd_thousands,average,,539781,,FFIEC102_1073757_20250630.csv,73
+1073757,2025-06-30,M.9,MRRRS356,Line 3 x 60-day average VaR: equity positions,usd_thousands,average,,192757,,FFIEC102_1073757_20250630.csv,74
+1073757,2025-06-30,M.10,MRRRS357,Line 3 x 60-day average VaR: foreign exchange positions,usd_thousands,average,,207642,,FFIEC102_1073757_20250630.csv,75
+1073757,2025-06-30,M.11,MRRRS358,Line 3 x 60-day average VaR: commodity and other positions,usd_thousands,average,,84974,,FFIEC102_1073757_20250630.csv,76
+1073757,2025-06-30,M.12,MRRRS359,Line 3 x 60-day average modeled specific risk not in M.7-M.11,usd_thousands,average,,0,,FFIEC102_1073757_20250630.csv,77
+1073757,2025-06-30,M.13,MRRRS360,Trading days with a profit in the quarter,count,quarter,,47,,FFIEC102_1073757_20250630.csv,78
+1073757,2025-06-30,M.14,MRRRS361,Trading days with a loss in the quarter,count,quarter,,18,,FFIEC102_1073757_20250630.csv,79
+1073757,2025-06-30,M.15,MRRRS362,Backtesting exceptions in the quarter (loss above that day's VaR),count,quarter,,0,,FFIEC102_1073757_20250630.csv,80
+1073757,2025-06-30,M.16,MRRRS363,Largest ratio of a daily trading loss to that day's VaR (percent),percent,quarter,,74.30,,FFIEC102_1073757_20250630.csv,81
+1073757,2025-06-30,M.17,MRRRS364,Second largest ratio of a daily trading loss to that day's VaR (percent),percent,quarter,,68.93,,FFIEC102_1073757_20250630.csv,82
+1073757,2025-06-30,M.18,MRRRS365,Third largest ratio of a daily trading loss to that day's VaR (percent),percent,quarter,,55.59,,FFIEC102_1073757_20250630.csv,83
+1073757,2025-06-30,M.19,MRRRS366,Start date of the stress period used for stressed VaR,date,point_in_time,,,2019-07-05,FFIEC102_1073757_20250630.csv,84
+1073757,2025-09-30,1,MRRRS298,Previous day's VaR-based measure,usd_thousands,point_in_time,,199345,,FFIEC102_1073757_20250930.csv,16
+1073757,2025-09-30,2,MRRRS299,Average VaR-based measure over the preceding 60 business days,usd_thousands,average,,194630,,FFIEC102_1073757_20250930.csv,17
+1073757,2025-09-30,3,MRRRS300,Multiplication factor (3.00 or higher; set by backtesting),factor,point_in_time,,3.00,,FFIEC102_1073757_20250930.csv,18
+1073757,2025-09-30,4,MRRRS301,VaR-based capital requirement: greater of line 1 or line 2 x line 3,usd_thousands,point_in_time,var,583890,,FFIEC102_1073757_20250930.csv,19
+1073757,2025-09-30,5,MRRRS302,Most recent stressed VaR-based measure,usd_thousands,point_in_time,,346119,,FFIEC102_1073757_20250930.csv,20
+1073757,2025-09-30,6,MRRRS303,Line 3 x average stressed VaR-based measure over the preceding 12 weeks,usd_thousands,average,,1124898,,FFIEC102_1073757_20250930.csv,21
+1073757,2025-09-30,7,MRRRS304,Stressed VaR-based capital requirement: greater of line 5 or line 6,usd_thousands,point_in_time,svar,1124898,,FFIEC102_1073757_20250930.csv,22
+1073757,2025-09-30,14,MRRRS311,Standardized specific risk add-ons (lines 8 + 9 + 10),usd_thousands,point_in_time,specific_risk,3630424,,FFIEC102_1073757_20250930.csv,29
+1073757,2025-09-30,18,MRRRS315,Incremental risk capital requirement: greater of line 16 or line 17,usd_thousands,point_in_time,incremental_risk,319414,,FFIEC102_1073757_20250930.csv,33
+1073757,2025-09-30,48,MRRRS341,Comprehensive risk capital requirement after model approval: greater of line 46 or line 47,usd_thousands,point_in_time,comprehensive_risk,138587,,FFIEC102_1073757_20250930.csv,57
+1073757,2025-09-30,54,MRRRS345,De minimis and additional capital requirements (line 52 + line 53),usd_thousands,point_in_time,other,337516,,FFIEC102_1073757_20250930.csv,63
+1073757,2025-09-30,55,MRRRS581,Standardized market risk-weighted assets,usd_thousands,point_in_time,,76684113,,FFIEC102_1073757_20250930.csv,64
+1073757,2025-09-30,56,MRRRS347,Advanced market risk-weighted assets,usd_thousands,point_in_time,,76367338,,FFIEC102_1073757_20250930.csv,65
+1073757,2025-09-30,M.1,MRRRS348,Previous day's VaR: interest rate positions,usd_thousands,point_in_time,,157619,,FFIEC102_1073757_20250930.csv,66
+1073757,2025-09-30,M.2,MRRRS349,Previous day's VaR: debt positions,usd_thousands,point_in_time,,135020,,FFIEC102_1073757_20250930.csv,67
+1073757,2025-09-30,M.3,MRRRS350,Previous day's VaR: equity positions,usd_thousands,point_in_time,,78607,,FFIEC102_1073757_20250930.csv,68
+1073757,2025-09-30,M.4,MRRRS351,Previous day's VaR: foreign exchange positions,usd_thousands,point_in_time,,61966,,FFIEC102_1073757_20250930.csv,69
+1073757,2025-09-30,M.5,MRRRS352,Previous day's VaR: commodity and other positions,usd_thousands,point_in_time,,27503,,FFIEC102_1073757_20250930.csv,70
+1073757,2025-09-30,M.6,MRRRS353,Previous day's modeled specific risk not in M.1-M.5,usd_thousands,point_in_time,,0,,FFIEC102_1073757_20250930.csv,71
+1073757,2025-09-30,M.7,MRRRS354,Line 3 x 60-day average VaR: interest rate positions,usd_thousands,average,,505823,,FFIEC102_1073757_20250930.csv,72
+1073757,2025-09-30,M.8,MRRRS355,Line 3 x 60-day average VaR: debt positions,usd_thousands,average,,412104,,FFIEC102_1073757_20250930.csv,73
+1073757,2025-09-30,M.9,MRRRS356,Line 3 x 60-day average VaR: equity positions,usd_thousands,average,,204113,,FFIEC102_1073757_20250930.csv,74
+1073757,2025-09-30,M.10,MRRRS357,Line 3 x 60-day average VaR: foreign exchange positions,usd_thousands,average,,186558,,FFIEC102_1073757_20250930.csv,75
+1073757,2025-09-30,M.11,MRRRS358,Line 3 x 60-day average VaR: commodity and other positions,usd_thousands,average,,71883,,FFIEC102_1073757_20250930.csv,76
+1073757,2025-09-30,M.12,MRRRS359,Line 3 x 60-day average modeled specific risk not in M.7-M.11,usd_thousands,average,,0,,FFIEC102_1073757_20250930.csv,77
+1073757,2025-09-30,M.13,MRRRS360,Trading days with a profit in the quarter,count,quarter,,55,,FFIEC102_1073757_20250930.csv,78
+1073757,2025-09-30,M.14,MRRRS361,Trading days with a loss in the quarter,count,quarter,,11,,FFIEC102_1073757_20250930.csv,79
+1073757,2025-09-30,M.15,MRRRS362,Backtesting exceptions in the quarter (loss above that day's VaR),count,quarter,,0,,FFIEC102_1073757_20250930.csv,80
+1073757,2025-09-30,M.16,MRRRS363,Largest ratio of a daily trading loss to that day's VaR (percent),percent,quarter,,28.07,,FFIEC102_1073757_20250930.csv,81
+1073757,2025-09-30,M.17,MRRRS364,Second largest ratio of a daily trading loss to that day's VaR (percent),percent,quarter,,25.44,,FFIEC102_1073757_20250930.csv,82
+1073757,2025-09-30,M.18,MRRRS365,Third largest ratio of a daily trading loss to that day's VaR (percent),percent,quarter,,21.73,,FFIEC102_1073757_20250930.csv,83
+1073757,2025-09-30,M.19,MRRRS366,Start date of the stress period used for stressed VaR,date,point_in_time,,,2007-12-10,FFIEC102_1073757_20250930.csv,84
+1073757,2025-12-31,1,MRRRS298,Previous day's VaR-based measure,usd_thousands,point_in_time,,129715,,FFIEC102_1073757_20251231.csv,16
+1073757,2025-12-31,2,MRRRS299,Average VaR-based measure over the preceding 60 business days,usd_thousands,average,,156669,,FFIEC102_1073757_20251231.csv,17
+1073757,2025-12-31,3,MRRRS300,Multiplication factor (3.00 or higher; set by backtesting),factor,point_in_time,,3.00,,FFIEC102_1073757_20251231.csv,18
+1073757,2025-12-31,4,MRRRS301,VaR-based capital requirement: greater of line 1 or line 2 x line 3,usd_thousands,point_in_time,var,470007,,FFIEC102_1073757_20251231.csv,19
+1073757,2025-12-31,5,MRRRS302,Most recent stressed VaR-based measure,usd_thousands,point_in_time,,397552,,FFIEC102_1073757_20251231.csv,20
+1073757,2025-12-31,6,MRRRS303,Line 3 x average stressed VaR-based measure over the preceding 12 weeks,usd_thousands,average,,1275796,,FFIEC102_1073757_20251231.csv,21
+1073757,2025-12-31,7,MRRRS304,Stressed VaR-based capital requirement: greater of line 5 or line 6,usd_thousands,point_in_time,svar,1275796,,FFIEC102_1073757_20251231.csv,22
+1073757,2025-12-31,14,MRRRS311,Standardized specific risk add-ons (lines 8 + 9 + 10),usd_thousands,point_in_time,specific_risk,3715355,,FFIEC102_1073757_20251231.csv,29
+1073757,2025-12-31,18,MRRRS315,Incremental risk capital requirement: greater of line 16 or line 17,usd_thousands,point_in_time,incremental_risk,351935,,FFIEC102_1073757_20251231.csv,33
+1073757,2025-12-31,48,MRRRS341,Comprehensive risk capital requirement after model approval: greater of line 46 or line 47,usd_thousands,point_in_time,comprehensive_risk,216754,,FFIEC102_1073757_20251231.csv,57
+1073757,2025-12-31,54,MRRRS345,De minimis and additional capital requirements (line 52 + line 53),usd_thousands,point_in_time,other,326593,,FFIEC102_1073757_20251231.csv,63
+1073757,2025-12-31,55,MRRRS581,Standardized market risk-weighted assets,usd_thousands,point_in_time,,79455500,,FFIEC102_1073757_20251231.csv,64
+1073757,2025-12-31,56,MRRRS347,Advanced market risk-weighted assets,usd_thousands,point_in_time,,79455500,,FFIEC102_1073757_20251231.csv,65
+1073757,2025-12-31,M.1,MRRRS348,Previous day's VaR: interest rate positions,usd_thousands,point_in_time,,93796,,FFIEC102_1073757_20251231.csv,66
+1073757,2025-12-31,M.2,MRRRS349,Previous day's VaR: debt positions,usd_thousands,point_in_time,,117094,,FFIEC102_1073757_20251231.csv,67
+1073757,2025-12-31,M.3,MRRRS350,Previous day's VaR: equity positions,usd_thousands,point_in_time,,63434,,FFIEC102_1073757_20251231.csv,68
+1073757,2025-12-31,M.4,MRRRS351,Previous day's VaR: foreign exchange positions,usd_thousands,point_in_time,,50727,,FFIEC102_1073757_20251231.csv,69
+1073757,2025-12-31,M.5,MRRRS352,Previous day's VaR: commodity and other positions,usd_thousands,point_in_time,,33544,,FFIEC102_1073757_20251231.csv,70
+1073757,2025-12-31,M.6,MRRRS353,Previous day's modeled specific risk not in M.1-M.5,usd_thousands,point_in_time,,0,,FFIEC102_1073757_20251231.csv,71
+1073757,2025-12-31,M.7,MRRRS354,Line 3 x 60-day average VaR: interest rate positions,usd_thousands,average,,370148,,FFIEC102_1073757_20251231.csv,72
+1073757,2025-12-31,M.8,MRRRS355,Line 3 x 60-day average VaR: debt positions,usd_thousands,average,,401612,,FFIEC102_1073757_20251231.csv,73
+1073757,2025-12-31,M.9,MRRRS356,Line 3 x 60-day average VaR: equity positions,usd_thousands,average,,261054,,FFIEC102_1073757_20251231.csv,74
+1073757,2025-12-31,M.10,MRRRS357,Line 3 x 60-day average VaR: foreign exchange positions,usd_thousands,average,,141779,,FFIEC102_1073757_20251231.csv,75
+1073757,2025-12-31,M.11,MRRRS358,Line 3 x 60-day average VaR: commodity and other positions,usd_thousands,average,,88933,,FFIEC102_1073757_20251231.csv,76
+1073757,2025-12-31,M.12,MRRRS359,Line 3 x 60-day average modeled specific risk not in M.7-M.11,usd_thousands,average,,0,,FFIEC102_1073757_20251231.csv,77
+1073757,2025-12-31,M.13,MRRRS360,Trading days with a profit in the quarter,count,quarter,,39,,FFIEC102_1073757_20251231.csv,78
+1073757,2025-12-31,M.14,MRRRS361,Trading days with a loss in the quarter,count,quarter,,27,,FFIEC102_1073757_20251231.csv,79
+1073757,2025-12-31,M.15,MRRRS362,Backtesting exceptions in the quarter (loss above that day's VaR),count,quarter,,0,,FFIEC102_1073757_20251231.csv,80
+1073757,2025-12-31,M.16,MRRRS363,Largest ratio of a daily trading loss to that day's VaR (percent),percent,quarter,,97.16,,FFIEC102_1073757_20251231.csv,81
+1073757,2025-12-31,M.17,MRRRS364,Second largest ratio of a daily trading loss to that day's VaR (percent),percent,quarter,,86.69,,FFIEC102_1073757_20251231.csv,82
+1073757,2025-12-31,M.18,MRRRS365,Third largest ratio of a daily trading loss to that day's VaR (percent),percent,quarter,,84.76,,FFIEC102_1073757_20251231.csv,83
+1073757,2025-12-31,M.19,MRRRS366,Start date of the stress period used for stressed VaR,date,point_in_time,,,2019-04-11,FFIEC102_1073757_20251231.csv,84
+1073757,2026-03-31,1,MRRRS298,Previous day's VaR-based measure,usd_thousands,point_in_time,,157038,,FFIEC102_1073757_20260331.csv,16
+1073757,2026-03-31,2,MRRRS299,Average VaR-based measure over the preceding 60 business days,usd_thousands,average,,147549,,FFIEC102_1073757_20260331.csv,17
+1073757,2026-03-31,3,MRRRS300,Multiplication factor (3.00 or higher; set by backtesting),factor,point_in_time,,3.00,,FFIEC102_1073757_20260331.csv,18
+1073757,2026-03-31,4,MRRRS301,VaR-based capital requirement: greater of line 1 or line 2 x line 3,usd_thousands,point_in_time,var,442647,,FFIEC102_1073757_20260331.csv,19
+1073757,2026-03-31,5,MRRRS302,Most recent stressed VaR-based measure,usd_thousands,point_in_time,,520365,,FFIEC102_1073757_20260331.csv,20
+1073757,2026-03-31,6,MRRRS303,Line 3 x average stressed VaR-based measure over the preceding 12 weeks,usd_thousands,average,,1287230,,FFIEC102_1073757_20260331.csv,21
+1073757,2026-03-31,7,MRRRS304,Stressed VaR-based capital requirement: greater of line 5 or line 6,usd_thousands,point_in_time,svar,1287230,,FFIEC102_1073757_20260331.csv,22
+1073757,2026-03-31,14,MRRRS311,Standardized specific risk add-ons (lines 8 + 9 + 10),usd_thousands,point_in_time,specific_risk,3776763,,FFIEC102_1073757_20260331.csv,29
+1073757,2026-03-31,18,MRRRS315,Incremental risk capital requirement: greater of line 16 or line 17,usd_thousands,point_in_time,incremental_risk,648085,,FFIEC102_1073757_20260331.csv,33
+1073757,2026-03-31,48,MRRRS341,Comprehensive risk capital requirement after model approval: greater of line 46 or line 47,usd_thousands,point_in_time,comprehensive_risk,144894,,FFIEC102_1073757_20260331.csv,57
+1073757,2026-03-31,54,MRRRS345,De minimis and additional capital requirements (line 52 + line 53),usd_thousands,point_in_time,other,387275,,FFIEC102_1073757_20260331.csv,63
+1073757,2026-03-31,55,MRRRS581,Standardized market risk-weighted assets,usd_thousands,point_in_time,,83586175,,FFIEC102_1073757_20260331.csv,64
+1073757,2026-03-31,56,MRRRS347,Advanced market risk-weighted assets,usd_thousands,point_in_time,,83520525,,FFIEC102_1073757_20260331.csv,65
+1073757,2026-03-31,M.1,MRRRS348,Previous day's VaR: interest rate positions,usd_thousands,point_in_time,,113638,,FFIEC102_1073757_20260331.csv,66
+1073757,2026-03-31,M.2,MRRRS349,Previous day's VaR: debt positions,usd_thousands,point_in_time,,118089,,FFIEC102_1073757_20260331.csv,67
+1073757,2026-03-31,M.3,MRRRS350,Previous day's VaR: equity positions,usd_thousands,point_in_time,,87018,,FFIEC102_1073757_20260331.csv,68
+1073757,2026-03-31,M.4,MRRRS351,Previous day's VaR: foreign exchange positions,usd_thousands,point_in_time,,32930,,FFIEC102_1073757_20260331.csv,69
+1073757,2026-03-31,M.5,MRRRS352,Previous day's VaR: commodity and other positions,usd_thousands,point_in_time,,32978,,FFIEC102_1073757_20260331.csv,70
+1073757,2026-03-31,M.6,MRRRS353,Previous day's modeled specific risk not in M.1-M.5,usd_thousands,point_in_time,,0,,FFIEC102_1073757_20260331.csv,71
+1073757,2026-03-31,M.7,MRRRS354,Line 3 x 60-day average VaR: interest rate positions,usd_thousands,average,,272797,,FFIEC102_1073757_20260331.csv,72
+1073757,2026-03-31,M.8,MRRRS355,Line 3 x 60-day average VaR: debt positions,usd_thousands,average,,376267,,FFIEC102_1073757_20260331.csv,73
+1073757,2026-03-31,M.9,MRRRS356,Line 3 x 60-day average VaR: equity positions,usd_thousands,average,,273950,,FFIEC102_1073757_20260331.csv,74
+1073757,2026-03-31,M.10,MRRRS357,Line 3 x 60-day average VaR: foreign exchange positions,usd_thousands,average,,161223,,FFIEC102_1073757_20260331.csv,75
+1073757,2026-03-31,M.11,MRRRS358,Line 3 x 60-day average VaR: commodity and other positions,usd_thousands,average,,134079,,FFIEC102_1073757_20260331.csv,76
+1073757,2026-03-31,M.12,MRRRS359,Line 3 x 60-day average modeled specific risk not in M.7-M.11,usd_thousands,average,,0,,FFIEC102_1073757_20260331.csv,77
+1073757,2026-03-31,M.13,MRRRS360,Trading days with a profit in the quarter,count,quarter,,46,,FFIEC102_1073757_20260331.csv,78
+1073757,2026-03-31,M.14,MRRRS361,Trading days with a loss in the quarter,count,quarter,,18,,FFIEC102_1073757_20260331.csv,79
+1073757,2026-03-31,M.15,MRRRS362,Backtesting exceptions in the quarter (loss above that day's VaR),count,quarter,,2,,FFIEC102_1073757_20260331.csv,80
+1073757,2026-03-31,M.16,MRRRS363,Largest ratio of a daily trading loss to that day's VaR (percent),percent,quarter,,143.04,,FFIEC102_1073757_20260331.csv,81
+1073757,2026-03-31,M.17,MRRRS364,Second largest ratio of a daily trading loss to that day's VaR (percent),percent,quarter,,133.97,,FFIEC102_1073757_20260331.csv,82
+1073757,2026-03-31,M.18,MRRRS365,Third largest ratio of a daily trading loss to that day's VaR (percent),percent,quarter,,86.05,,FFIEC102_1073757_20260331.csv,83
+1073757,2026-03-31,M.19,MRRRS366,Start date of the stress period used for stressed VaR,date,point_in_time,,,2008-03-25,FFIEC102_1073757_20260331.csv,84
+1073757,2026-06-30,1,MRRRS298,Previous day's VaR-based measure,usd_thousands,point_in_time,,159474,,FFIEC102_1073757_20260630.csv,16
+1073757,2026-06-30,2,MRRRS299,Average VaR-based measure over the preceding 60 business days,usd_thousands,average,,152653,,FFIEC102_1073757_20260630.csv,17
+1073757,2026-06-30,3,MRRRS300,Multiplication factor (3.00 or higher; set by backtesting),factor,point_in_time,,3.00,,FFIEC102_1073757_20260630.csv,18
+1073757,2026-06-30,4,MRRRS301,VaR-based capital requirement: greater of line 1 or line 2 x line 3,usd_thousands,point_in_time,var,457959,,FFIEC102_1073757_20260630.csv,19
+1073757,2026-06-30,5,MRRRS302,Most recent stressed VaR-based measure,usd_thousands,point_in_time,,464041,,FFIEC102_1073757_20260630.csv,20
+1073757,2026-06-30,6,MRRRS303,Line 3 x average stressed VaR-based measure over the preceding 12 weeks,usd_thousands,average,,1320603,,FFIEC102_1073757_20260630.csv,21
+1073757,2026-06-30,7,MRRRS304,Stressed VaR-based capital requirement: greater of line 5 or line 6,usd_thousands,point_in_time,svar,1320603,,FFIEC102_1073757_20260630.csv,22
+1073757,2026-06-30,14,MRRRS311,Standardized specific risk add-ons (lines 8 + 9 + 10),usd_thousands,point_in_time,specific_risk,3719743,,FFIEC102_1073757_20260630.csv,29
+1073757,2026-06-30,18,MRRRS315,Incremental risk capital requirement: greater of line 16 or line 17,usd_thousands,point_in_time,incremental_risk,496818,,FFIEC102_1073757_20260630.csv,33
+1073757,2026-06-30,48,MRRRS341,Comprehensive risk capital requirement after model approval: greater of line 46 or line 47,usd_thousands,point_in_time,comprehensive_risk,124075,,FFIEC102_1073757_20260630.csv,57
+1073757,2026-06-30,54,MRRRS345,De minimis and additional capital requirements (line 52 + line 53),usd_thousands,point_in_time,other,421762,,FFIEC102_1073757_20260630.csv,63
+1073757,2026-06-30,55,MRRRS581,Standardized market risk-weighted assets,usd_thousands,point_in_time,,81762000,,FFIEC102_1073757_20260630.csv,64
+1073757,2026-06-30,56,MRRRS347,Advanced market risk-weighted assets,usd_thousands,point_in_time,,81654863,,FFIEC102_1073757_20260630.csv,65
+1073757,2026-06-30,M.1,MRRRS348,Previous day's VaR: interest rate positions,usd_thousands,point_in_time,,123218,,FFIEC102_1073757_20260630.csv,66
+1073757,2026-06-30,M.2,MRRRS349,Previous day's VaR: debt positions,usd_thousands,point_in_time,,137606,,FFIEC102_1073757_20260630.csv,67
+1073757,2026-06-30,M.3,MRRRS350,Previous day's VaR: equity positions,usd_thousands,point_in_time,,102350,,FFIEC102_1073757_20260630.csv,68
+1073757,2026-06-30,M.4,MRRRS351,Previous day's VaR: foreign exchange positions,usd_thousands,point_in_time,,43667,,FFIEC102_1073757_20260630.csv,69
+1073757,2026-06-30,M.5,MRRRS352,Previous day's VaR: commodity and other positions,usd_thousands,point_in_time,,39812,,FFIEC102_1073757_20260630.csv,70
+1073757,2026-06-30,M.6,MRRRS353,Previous day's modeled specific risk not in M.1-M.5,usd_thousands,point_in_time,,0,,FFIEC102_1073757_20260630.csv,71
+1073757,2026-06-30,M.7,MRRRS354,Line 3 x 60-day average VaR: interest rate positions,usd_thousands,average,,344281,,FFIEC102_1073757_20260630.csv,72
+1073757,2026-06-30,M.8,MRRRS355,Line 3 x 60-day average VaR: debt positions,usd_thousands,average,,347440,,FFIEC102_1073757_20260630.csv,73
+1073757,2026-06-30,M.9,MRRRS356,Line 3 x 60-day average VaR: equity positions,usd_thousands,average,,308728,,FFIEC102_1073757_20260630.csv,74
+1073757,2026-06-30,M.10,MRRRS357,Line 3 x 60-day average VaR: foreign exchange positions,usd_thousands,average,,160724,,FFIEC102_1073757_20260630.csv,75
+1073757,2026-06-30,M.11,MRRRS358,Line 3 x 60-day average VaR: commodity and other positions,usd_thousands,average,,111632,,FFIEC102_1073757_20260630.csv,76
+1073757,2026-06-30,M.12,MRRRS359,Line 3 x 60-day average modeled specific risk not in M.7-M.11,usd_thousands,average,,0,,FFIEC102_1073757_20260630.csv,77
+1073757,2026-06-30,M.13,MRRRS360,Trading days with a profit in the quarter,count,quarter,,51,,FFIEC102_1073757_20260630.csv,78
+1073757,2026-06-30,M.14,MRRRS361,Trading days with a loss in the quarter,count,quarter,,14,,FFIEC102_1073757_20260630.csv,79
+1073757,2026-06-30,M.15,MRRRS362,Backtesting exceptions in the quarter (loss above that day's VaR),count,quarter,,1,,FFIEC102_1073757_20260630.csv,80
+1073757,2026-06-30,M.16,MRRRS363,Largest ratio of a daily trading loss to that day's VaR (percent),percent,quarter,,129.52,,FFIEC102_1073757_20260630.csv,81
+1073757,2026-06-30,M.17,MRRRS364,Second largest ratio of a daily trading loss to that day's VaR (percent),percent,quarter,,56.67,,FFIEC102_1073757_20260630.csv,82
+1073757,2026-06-30,M.18,MRRRS365,Third largest ratio of a daily trading loss to that day's VaR (percent),percent,quarter,,49.67,,FFIEC102_1073757_20260630.csv,83
+1073757,2026-06-30,M.19,MRRRS366,Start date of the stress period used for stressed VaR,date,point_in_time,,,2008-03-25,FFIEC102_1073757_20260630.csv,84
+1073757,2026-09-30,1,MRRRS298,Previous day's VaR-based measure,usd_thousands,point_in_time,,163142,,FFIEC102_1073757_20260930.csv,16
+1073757,2026-09-30,2,MRRRS299,Average VaR-based measure over the preceding 60 business days,usd_thousands,average,,162619,,FFIEC102_1073757_20260930.csv,17
+1073757,2026-09-30,3,MRRRS300,Multiplication factor (3.00 or higher; set by backtesting),factor,point_in_time,,3.65,,FFIEC102_1073757_20260930.csv,18
+1073757,2026-09-30,4,MRRRS301,VaR-based capital requirement: greater of line 1 or line 2 x line 3,usd_thousands,point_in_time,var,593559,,FFIEC102_1073757_20260930.csv,19
+1073757,2026-09-30,5,MRRRS302,Most recent stressed VaR-based measure,usd_thousands,point_in_time,,517526,,FFIEC102_1073757_20260930.csv,20
+1073757,2026-09-30,6,MRRRS303,Line 3 x average stressed VaR-based measure over the preceding 12 weeks,usd_thousands,average,,1434943,,FFIEC102_1073757_20260930.csv,21
+1073757,2026-09-30,7,MRRRS304,Stressed VaR-based capital requirement: greater of line 5 or line 6,usd_thousands,point_in_time,svar,1434943,,FFIEC102_1073757_20260930.csv,22
+1073757,2026-09-30,14,MRRRS311,Standardized specific risk add-ons (lines 8 + 9 + 10),usd_thousands,point_in_time,specific_risk,4162541,,FFIEC102_1073757_20260930.csv,29
+1073757,2026-09-30,18,MRRRS315,Incremental risk capital requirement: greater of line 16 or line 17,usd_thousands,point_in_time,incremental_risk,451025,,FFIEC102_1073757_20260930.csv,33
+1073757,2026-09-30,48,MRRRS341,Comprehensive risk capital requirement after model approval: greater of line 46 or line 47,usd_thousands,point_in_time,comprehensive_risk,141322,,FFIEC102_1073757_20260930.csv,57
+1073757,2026-09-30,54,MRRRS345,De minimis and additional capital requirements (line 52 + line 53),usd_thousands,point_in_time,other,305691,,FFIEC102_1073757_20260930.csv,63
+1073757,2026-09-30,55,MRRRS581,Standardized market risk-weighted assets,usd_thousands,point_in_time,,88613513,,FFIEC102_1073757_20260930.csv,64
+1073757,2026-09-30,56,MRRRS347,Advanced market risk-weighted assets,usd_thousands,point_in_time,,88409538,,FFIEC102_1073757_20260930.csv,65
+1073757,2026-09-30,M.1,MRRRS348,Previous day's VaR: interest rate positions,usd_thousands,point_in_time,,154029,,FFIEC102_1073757_20260930.csv,66
+1073757,2026-09-30,M.2,MRRRS349,Previous day's VaR: debt positions,usd_thousands,point_in_time,,123458,,FFIEC102_1073757_20260930.csv,67
+1073757,2026-09-30,M.3,MRRRS350,Previous day's VaR: equity positions,usd_thousands,point_in_time,,77839,,FFIEC102_1073757_20260930.csv,68
+1073757,2026-09-30,M.4,MRRRS351,Previous day's VaR: foreign exchange positions,usd_thousands,point_in_time,,71474,,FFIEC102_1073757_20260930.csv,69
+1073757,2026-09-30,M.5,MRRRS352,Previous day's VaR: commodity and other positions,usd_thousands,point_in_time,,29536,,FFIEC102_1073757_20260930.csv,70
+1073757,2026-09-30,M.6,MRRRS353,Previous day's modeled specific risk not in M.1-M.5,usd_thousands,point_in_time,,0,,FFIEC102_1073757_20260930.csv,71
+1073757,2026-09-30,M.7,MRRRS354,Line 3 x 60-day average VaR: interest rate positions,usd_thousands,average,,521322,,FFIEC102_1073757_20260930.csv,72
+1073757,2026-09-30,M.8,MRRRS355,Line 3 x 60-day average VaR: debt positions,usd_thousands,average,,398094,,FFIEC102_1073757_20260930.csv,73
+1073757,2026-09-30,M.9,MRRRS356,Line 3 x 60-day average VaR: equity positions,usd_thousands,average,,327727,,FFIEC102_1073757_20260930.csv,74
+1073757,2026-09-30,M.10,MRRRS357,Line 3 x 60-day average VaR: foreign exchange positions,usd_thousands,average,,171877,,FFIEC102_1073757_20260930.csv,75
+1073757,2026-09-30,M.11,MRRRS358,Line 3 x 60-day average VaR: commodity and other positions,usd_thousands,average,,129770,,FFIEC102_1073757_20260930.csv,76
+1073757,2026-09-30,M.12,MRRRS359,Line 3 x 60-day average modeled specific risk not in M.7-M.11,usd_thousands,average,,0,,FFIEC102_1073757_20260930.csv,77
+1073757,2026-09-30,M.13,MRRRS360,Trading days with a profit in the quarter,count,quarter,,37,,FFIEC102_1073757_20260930.csv,78
+1073757,2026-09-30,M.14,MRRRS361,Trading days with a loss in the quarter,count,quarter,,29,,FFIEC102_1073757_20260930.csv,79
+1073757,2026-09-30,M.15,MRRRS362,Backtesting exceptions in the quarter (loss above that day's VaR),count,quarter,,4,,FFIEC102_1073757_20260930.csv,80
+1073757,2026-09-30,M.16,MRRRS363,Largest ratio of a daily trading loss to that day's VaR (percent),percent,quarter,,165.83,,FFIEC102_1073757_20260930.csv,81
+1073757,2026-09-30,M.17,MRRRS364,Second largest ratio of a daily trading loss to that day's VaR (percent),percent,quarter,,152.42,,FFIEC102_1073757_20260930.csv,82
+1073757,2026-09-30,M.18,MRRRS365,Third largest ratio of a daily trading loss to that day's VaR (percent),percent,quarter,,139.10,,FFIEC102_1073757_20260930.csv,83
+1073757,2026-09-30,M.19,MRRRS366,Start date of the stress period used for stressed VaR,date,point_in_time,,,2008-03-25,FFIEC102_1073757_20260930.csv,84
