@@ -88,7 +88,7 @@ left out: the data starts in Q4 2024, so they have fewer than four quarters behi
 | Q2 2026 | 0.0 | 0 |
 | Q3 2026 | 0.5 | 513 |
 
-The Y-9C is reported in millions, so gaps up to $0.5m are rounding. Q3 2026's $513k is slightly
+Bank of America's Y-9C amounts are in thousands but rounded to the nearest $1 million, so gaps up to $0.5m are rounding. Q3 2026's $513k is slightly
 more than rounding explains; at 0.0006% of the total it is immaterial, and its cause is not
 traced.
 

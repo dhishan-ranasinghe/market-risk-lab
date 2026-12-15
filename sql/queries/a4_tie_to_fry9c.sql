@@ -1,5 +1,5 @@
 -- Tie-out: FFIEC 102 line 55 vs FR Y-9C market RWA (BHCKS581), both in USD thousands.
--- The Y-9C is reported in millions, so a gap under 1,000 is reporting precision, not a break.
+-- Bank of America's Y-9C amounts are rounded to the nearest $1 million, so a gap up to 500 is rounding, not a break.
 SELECT f.report_date,
        f.value           AS ffiec102_line_55,
        y.value           AS fry9c_bhcks581,

@@ -1,12 +1,12 @@
 -- sql/schema/01_project_a.sql
--- Project A: Bank of Americs's FFIEC 102 (Market Risk Regulatory Report for Institutions Subject to the Market Risk Capital Rule) 
+-- Project A: Bank of America's FFIEC 102 (Market Risk Regulatory Report for Institutions Subject to the Market Risk Capital Rule)
 -- Federal Financial Institutions Examination Council
 -- and the FR Y-9C items that put market RWA in context
 --
--- Re-runnable on purpose: it drops and recreates Projects A's tables 
--- That is safe because data base is never the source of truth.
--- data/raw (the fillings) and data/extracted (what you read off them) are,
--- and one commands reloads everyting from those files.
+-- Re-runnable on purpose: it drops and recreates Project A's tables.
+-- That is safe because the database is never the source of truth.
+-- data/raw (the filings) and config/ffiec102_lines.csv (the line dictionary) are,
+-- and one command (./rebuild.sh) reloads everything from those files.
 --
 -- Run: psql -d market_risk_lab -v ON_ERROR_STOP=1 -1 -f sql/schema/01_project_a.sql
 --      (-1 = one transaction: either every statement runs or none does)
@@ -19,22 +19,22 @@ DROP TABLE IF EXISTS fry9c_items;
 
 
 
--- 1. Dictionary one raw per FFIEC 102 line we use 
---    Fact about a LINE (code, unit, role in the capital stack)
---    are stored once here, not repeated in every quarters raw.
+-- 1. Dictionary: one row per FFIEC 102 line we use
+--    Facts about a LINE (code, unit, role in the capital stack)
+--    are stored once here, not repeated in every quarter's row.
 CREATE TABLE ffiec102_lines (
     line_no      TEXT PRIMARY KEY,             -- as printed on the form: '1', '55', 'M.4'
-    item_code    TEXT NOT NULL UNIQUE,         -- MDRM code as NIC's CSV gives it, e.g. 'MRRRS298' 
+    item_code    TEXT NOT NULL UNIQUE,         -- MDRM code as NIC's CSV gives it, e.g. 'MRRRS298'
                                                -- (the printed form shows only 'S298')
 
-    item_name    TEXT NOT NULL, 
+    item_name    TEXT NOT NULL,
     unit         TEXT NOT NULL
                  CHECK (unit IN ('usd_thousands', 'factor', 'count', 'percent', 'date')),
-    measure_type TEXT NOT NULL                 -- what the number description in time 
+    measure_type TEXT NOT NULL                 -- point in time, average, or quarter total
                  CHECK (measure_type IN ('point_in_time', 'average', 'quarter')),
-    component    TEXT                          -- NULL unless the line is one part of the line 55
+    component    TEXT                          -- NULL unless the line is one part of line 55
                  CHECK (component IN ('var', 'svar', 'specific_risk',
-                           'incremental_risk', 'comprehensive_risk', 'other'))                                                                       
+                           'incremental_risk', 'comprehensive_risk', 'other'))
 );
 
 
@@ -42,7 +42,7 @@ CREATE TABLE ffiec102_lines (
 -- 2. Facts: one row per bank, quarter and line, exactly as filed.
 CREATE TABLE ffiec102_items (
     rssd_id     INTEGER NOT NULL,              -- NIC's institution id; 1073757 = Bank of America Corporation
-    report_date DATE    NOT NULL,              -- quarter-end date of the filling
+    report_date DATE    NOT NULL,              -- quarter-end date of the filing
     line_no     TEXT    NOT NULL
                 REFERENCES ffiec102_lines (line_no),  -- a line we have not defined cannot be loaded
     value       NUMERIC,                       -- exact decimal; dollar lines stay in USD thousands as filed
