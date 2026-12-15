@@ -13,10 +13,9 @@ total and how it responds to shocks. Python, SQL and PostgreSQL.
   quarters reached 7 (0, 2, 1, 4), against 2.5 expected for a 99% model. Recomputed at 3.00,
   market RWA would have been $84.1bn: the step added **$4.5bn, about two-thirds** of the
   quarter's $6.85bn increase.
-- **Sensitivities** (Q3 2026, one input at a time): each 0.10 on the multiplier is worth about
-  $0.7bn; 10 or more exceptions (4.00) would add $2.4bn; stressed VaR +25% adds $4.5bn;
-  60-day average VaR +30% adds $2.2bn; one day with double the VaR adds $0.1bn. The $63bn of
-  add-ons don't move, so even the largest shock changes market RWA by about 5%.
+- **Sensitivities** (table below): stressed VaR +25% adds $4.5bn; each 0.10 on the multiplier
+  about $0.7bn; one bad day $0.1bn. The $63bn of add-ons don't move, so even the largest shock
+  changes market RWA by about 5%.
 - From Q4 2024, market RWA rose $15.3bn, $12.8bn of it from specific risk. The VaR charge was
   flat: average VaR fell about 19% while the multiplier rose about 22%.
 - **The stressed VaR window moved.** Its start date (M.19) changed five times in eight
@@ -29,6 +28,70 @@ total and how it responds to shocks. Python, SQL and PostgreSQL.
 
 ![Average VaR by risk factor](reports/figures/03_var_by_risk_factor.png)
 
+## How market RWA is built (Q3 2026, USD thousands)
+
+| Component | Line | Calculation | Amount |
+|---|---|---|---:|
+| VaR charge | 4 | larger of previous-day VaR (163,142) or 3.65 x 60-day average VaR (162,619) | 593,559 |
+| Stressed VaR charge | 7 | larger of latest stressed VaR (517,526) or 3.65 x 12-week average (393,135) | 1,434,943 |
+| Specific risk add-ons | 14 | standardized, as filed | 4,162,541 |
+| Incremental risk | 18 | as filed | 451,025 |
+| Comprehensive risk | 48 | as filed | 141,322 |
+| De minimis and other | 54 | as filed | 305,691 |
+| Market risk capital requirement | | sum | 7,089,081 |
+| **Market RWA** | **55** | **12.5 x 7,089,081 (12.5 = 1 / 8%)** | **88,613,513** |
+
+In both model charges the multiplier times the average is larger than the latest day, so the
+averages set the charge. Line 6 reports 3.65 x the 12-week average stressed VaR (1,434,943).
+
+## What-if scenarios (Q3 2026, query a6)
+
+One input changes at a time; everything else stays as filed.
+
+| Scenario | VaR charge ($bn) | Stressed VaR charge ($bn) | Market RWA ($bn) | Change ($bn) |
+|---|---:|---:|---:|---:|
+| As filed: multiplier 3.65 (7 exceptions) | 7.42 | 17.94 | 88.61 | 0.00 |
+| Multiplier 3.00 (4 or fewer exceptions) | 6.10 | 14.74 | 84.10 | -4.52 |
+| Multiplier 3.50 (6 exceptions) | 7.11 | 17.20 | 87.57 | -1.04 |
+| Multiplier 4.00 (10 or more exceptions) | 8.13 | 19.66 | 91.04 | +2.43 |
+| Stressed VaR +25% (new stress period) | 7.42 | 22.42 | 93.10 | +4.48 |
+| 60-day average VaR +30% (volatility regime) | 9.65 | 17.94 | 90.84 | +2.23 |
+| Previous-day VaR doubles once (one bad day) | 7.54 | 17.94 | 88.74 | +0.12 |
+
+Stressed VaR is the most sensitive input because its charge is 2.4 times the VaR charge. A
+single bad day barely registers: previous-day VaR sets the charge only if it exceeds 3.65
+times the 60-day average.
+
+## Backtesting check (query a5)
+
+| Quarter | Exceptions in quarter (M.15) | Exceptions, last four quarters | Multiplier the rule implies | Multiplier filed (line 3) | Result |
+|---|---:|---:|---:|---:|---|
+| Q3 2025 | 0 | 1 | 3.00 | 3.00 | consistent |
+| Q4 2025 | 0 | 0 | 3.00 | 3.00 | consistent |
+| Q1 2026 | 2 | 2 | 3.00 | 3.00 | consistent |
+| Q2 2026 | 1 | 3 | 3.00 | 3.00 | consistent |
+| Q3 2026 | 4 | 7 | 3.65 | 3.65 | consistent |
+
+A correct 99% model expects about 2.5 exceptions in 250 business days. Q4 2024 to Q2 2025 are
+left out: the data starts in Q4 2024, so they have fewer than four quarters behind them.
+
+## Reconciliation (loader and query a4)
+
+| Quarter | Line 55: filed minus recomputed ($k) | Line 55 minus FR Y-9C BHCKS581 ($k) |
+|---|---:|---:|
+| Q4 2024 | 0.0 | -150 |
+| Q1 2025 | 0.5 | -137 |
+| Q2 2025 | 0.5 | 313 |
+| Q3 2025 | 0.5 | 113 |
+| Q4 2025 | 0.0 | -500 |
+| Q1 2026 | 0.0 | 175 |
+| Q2 2026 | 0.0 | 0 |
+| Q3 2026 | 0.5 | 513 |
+
+The Y-9C is reported in millions, so gaps up to $0.5m are rounding. Q3 2026's $513k is slightly
+more than rounding explains; at 0.0006% of the total it is immaterial, and its cause is not
+traced.
+
 ## Controls
 
 - Every rebuild first checks the raw files against their SHA-256 checksums
@@ -36,8 +99,8 @@ total and how it responds to shocks. Python, SQL and PostgreSQL.
 - The loader refuses a file whose contents don't match its name, a filing missing any
   dictionary line, and any quarter where lines 4, 7 or 55 don't recompute within 1
   (USD thousands). All eight quarters pass; the largest gap is 0.5, which is rounding.
-- FFIEC 102 line 55 ties to the FR Y-9C's market RWA (BHCKS581) within $1m in every quarter;
-  the Y-9C is reported in millions (query a4).
+- FFIEC 102 line 55 ties to the FR Y-9C's market RWA (BHCKS581) within $1m in every quarter
+  (query a4).
 - The four-quarter count of backtesting exceptions (M.15) gives the filed multiplier (line 3)
   in every quarter with four quarters of data (query a5).
 
@@ -46,6 +109,7 @@ total and how it responds to shocks. Python, SQL and PostgreSQL.
 - reports/figures/: the three charts above.
 - reports/ffiec102_bofa_8q.csv: every FFIEC 102 line used, for all eight quarters, with the
   file and row each value came from.
+- reports/rebuild_log.txt: the full output of the last rebuild, every check and query result.
 - sql/queries/: a1 quarterly pivot, a2 capital stack, a3 multiplier at 3.00, a4 tie to the
   Y-9C, a5 backtesting check, a6 what-if scenarios, a7 the CSV export.
 
@@ -63,7 +127,7 @@ config/ffiec102_lines.csv.
     pip install -r requirements.txt && pip install -e .
     createdb market_risk_lab
     echo "DATABASE_URL=postgresql+psycopg://$USER@localhost:5432/market_risk_lab" > .env
-    ./rebuild.sh        # checksums, tables, loads, charts, CSV export, queries
+    ./rebuild.sh        # checksums, tables, loads, charts, CSV export, queries; log in reports/
 
 ## Limitations
 

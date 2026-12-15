@@ -4,6 +4,8 @@
 # and the project's virtual environment in .venv (see README).
 set -euo pipefail                    # stop at the first error, unset variable or failed pipe
 cd "$(dirname "$0")"                 # work from the repo folder, wherever this is called from
+exec > >(tee reports/rebuild_log.txt) 2>&1   # show everything on screen and save a copy
+echo "Rebuild run on $(date '+%Y-%m-%d %H:%M %Z')"
 
 PY="${PY:-.venv/bin/python}"         # the project's Python (override with PY=... if needed)
 PSQL="psql -d market_risk_lab -X -q -v ON_ERROR_STOP=1"   # -X: ignore ~/.psqlrc; -q: quiet
