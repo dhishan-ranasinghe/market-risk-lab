@@ -16,7 +16,7 @@ shasum -a 256 -c --quiet data/raw_checksums.txt
 echo "2/5 Recreate the tables"
 $PSQL -1 -f sql/schema/01_project_a.sql
 
-echo "3/5 Load and reconcile both filings (the loader stops if any quarter fails)"
+echo "3/5 Load both filings (stops if FFIEC 102 does not recompute or an item is missing)"
 "$PY" -m mrl.ffiec102
 "$PY" -m mrl.fry9c
 
@@ -24,9 +24,15 @@ echo "4/5 Charts, and the CSV of every line with its source"
 "$PY" -m mrl.plots
 $PSQL -f sql/queries/a7_export_lines.sql > reports/ffiec102_bofa_8q.csv
 
-echo "5/5 Checks and analysis queries"
-for f in sql/queries/a[1-6]_*.sql; do
+echo "5/5 Checks and analysis queries (stops if a check returns CHECK)"
+for f in sql/queries/a*_*.sql; do
+  [ "$f" = "sql/queries/a7_export_lines.sql" ] && continue   # the export already ran in step 4
   echo "== $f"
-  $PSQL -f "$f"
+  out=$($PSQL -f "$f")               # keep the query's output in a variable
+  echo "$out"
+  if grep -q CHECK <<<"$out"; then   # a5 and a8 print CHECK when a quarter fails
+    echo "STOPPED: $f has a quarter marked CHECK"
+    exit 1
+  fi
 done
 echo "Done."

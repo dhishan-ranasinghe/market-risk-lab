@@ -1,4 +1,4 @@
-"""Load three FR Y-9C items for Bank of America into PostgreSQL.
+"""Load six FR Y-9C items for Bank of America into PostgreSQL.
 
 Run from market-risk-lab:   python -m mrl.fry9c
 Input:  data/raw/FRY9C_1073757_YYYYMMDD.csv (downloaded from NIC, never edited)
@@ -23,6 +23,9 @@ WANTED = [
     "BHCAA223",  # total risk-weighted assets, standardized approach (headline denominator)
     "BHCWA223",  # total risk-weighted assets, advanced approaches
     "BHCKS581",  # standardized market RWA: must agree with FFIEC 102 line 55
+    "BHCWP859",  # common equity tier 1 (CET1) capital, item 19: the numerator of both ratios
+    "BHCAP793",  # CET1 ratio as filed, standardized approach (percent)
+    "BHCWP793",  # CET1 ratio as filed, advanced approaches (percent)
 ]
 
 

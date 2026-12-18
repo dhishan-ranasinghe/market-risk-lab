@@ -3,6 +3,8 @@
 --   line 4 = max(previous-day VaR, k x 60-day average VaR)
 --   line 7 = max(most recent stressed VaR, k x 12-week average stressed VaR)
 --   market RWA = 12.5 x (line 4 + line 7 + lines 14, 18, 48 and 54, held as filed)
+-- The last two columns put each change in capital terms, on the binding (standardized) CET1
+-- ratio from the Q3 2026 FR Y-9C: CET1 / (total RWA + the change in market RWA).
 WITH q AS (
   SELECT MAX(value) FILTER (WHERE line_no = '1') AS var_prev,       -- line 1: previous day's VaR
          MAX(value) FILTER (WHERE line_no = '2') AS var_avg,        -- line 2: 60-day average VaR
@@ -35,11 +37,27 @@ applied AS (
          GREATEST(q.svar_recent * s.svar_x,
                   COALESCE(s.k_new, q.k) * q.svar_avg * s.svar_x)            AS line_7
   FROM shocks s CROSS JOIN q
+),
+results AS (
+  SELECT ord, scenario, line_4, line_7,
+         12.5 * (line_4 + line_7 + add_ons)             AS market_rwa,
+         12.5 * (line_4 + line_7 + add_ons) - rwa_filed AS change          -- USD thousands
+  FROM applied
+),
+y AS (  -- Q3 2026 FR Y-9C: CET1 capital and total RWA, standardized (the binding ratio; see a8)
+  SELECT MAX(value) FILTER (WHERE item_code = 'BHCWP859') AS cet1,
+         MAX(value) FILTER (WHERE item_code = 'BHCAA223') AS rwa_std
+  FROM fry9c_items
+  WHERE report_date = '2026-09-30'
 )
 SELECT scenario,
-       ROUND(12.5 * line_4 / 1000000, 2)                                   AS var_charge_bn,
-       ROUND(12.5 * line_7 / 1000000, 2)                                   AS svar_charge_bn,
-       ROUND(12.5 * (line_4 + line_7 + add_ons) / 1000000, 2)              AS market_rwa_bn,
-       ROUND((12.5 * (line_4 + line_7 + add_ons) - rwa_filed) / 1000000, 2) AS change_bn
-FROM applied
+       ROUND(12.5 * line_4 / 1000000, 2) AS var_charge_bn,
+       ROUND(12.5 * line_7 / 1000000, 2) AS svar_charge_bn,
+       ROUND(market_rwa / 1000000, 2)    AS market_rwa_bn,
+       ROUND(change / 1000000, 2)        AS change_bn,
+       -- the change in market RWA goes into the ratio's denominator
+       ROUND(10000 * (cet1 / (rwa_std + change) - cet1 / rwa_std), 1) AS cet1_ratio_change_bp,
+       -- CET1 that would keep the ratio where it was: today's ratio x the change in RWA
+       ROUND(cet1 / rwa_std * change / 1000000, 2)                    AS cet1_to_hold_ratio_bn
+FROM results CROSS JOIN y
 ORDER BY ord;
