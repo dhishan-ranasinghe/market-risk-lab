@@ -16,6 +16,9 @@ total and how it responds to shocks. Python, SQL and PostgreSQL.
 - **Sensitivities** (table below): stressed VaR +25% adds $4.5bn; each 0.10 on the multiplier
   about $0.7bn; one bad day $0.1bn. The $63bn of add-ons don't move, so even the largest shock
   changes market RWA by about 5%.
+- **In capital terms the multiplier step is small: about 2.7bp of CET1 ratio**, or $0.49bn of
+  CET1 to hold the ratio. The ratio fell 35bp in the quarter, from 11.25% to 10.90% on the
+  standardized approach, which is the lower of the two filed ratios and so the binding one.
 - From Q4 2024, market RWA rose $15.3bn, $12.8bn of it from specific risk. The VaR charge was
   flat: average VaR fell about 19% while the multiplier rose about 22%.
 - **The stressed VaR window moved.** Its start date (M.19) changed five times in eight
@@ -48,19 +51,43 @@ averages set the charge. Line 6 reports 3.65 x the 12-week average stressed VaR 
 
 One input changes at a time; everything else stays as filed.
 
-| Scenario | VaR charge ($bn) | Stressed VaR charge ($bn) | Market RWA ($bn) | Change ($bn) |
-|---|---:|---:|---:|---:|
-| As filed: multiplier 3.65 (7 exceptions) | 7.42 | 17.94 | 88.61 | 0.00 |
-| Multiplier 3.00 (4 or fewer exceptions) | 6.10 | 14.74 | 84.10 | -4.52 |
-| Multiplier 3.50 (6 exceptions) | 7.11 | 17.20 | 87.57 | -1.04 |
-| Multiplier 4.00 (10 or more exceptions) | 8.13 | 19.66 | 91.04 | +2.43 |
-| Stressed VaR +25% (new stress period) | 7.42 | 22.42 | 93.10 | +4.48 |
-| 60-day average VaR +30% (volatility regime) | 9.65 | 17.94 | 90.84 | +2.23 |
-| Previous-day VaR doubles once (one bad day) | 7.54 | 17.94 | 88.74 | +0.12 |
+| Scenario | VaR charge ($bn) | Stressed VaR charge ($bn) | Market RWA ($bn) | Change ($bn) | CET1 ratio change (bp) | CET1 to hold the ratio ($bn) |
+|---|---:|---:|---:|---:|---:|---:|
+| As filed: multiplier 3.65 (7 exceptions) | 7.42 | 17.94 | 88.61 | 0.00 | 0.0 | 0.00 |
+| Multiplier 3.00 (4 or fewer exceptions) | 6.10 | 14.74 | 84.10 | -4.52 | +2.7 | -0.49 |
+| Multiplier 3.50 (6 exceptions) | 7.11 | 17.20 | 87.57 | -1.04 | +0.6 | -0.11 |
+| Multiplier 4.00 (10 or more exceptions) | 8.13 | 19.66 | 91.04 | +2.43 | -1.5 | +0.26 |
+| Stressed VaR +25% (new stress period) | 7.42 | 22.42 | 93.10 | +4.48 | -2.7 | +0.49 |
+| 60-day average VaR +30% (volatility regime) | 9.65 | 17.94 | 90.84 | +2.23 | -1.3 | +0.24 |
+| Previous-day VaR doubles once (one bad day) | 7.54 | 17.94 | 88.74 | +0.12 | -0.1 | +0.01 |
+
+The last two columns use the binding (standardized) ratio: CET1 of $198.407bn over total RWA of
+$1,820.860bn.
+
+- CET1 ratio change = CET1 / (total RWA + change) - CET1 / total RWA
+- CET1 to hold the ratio = today's ratio x change in RWA. Negative means capital released.
 
 Stressed VaR is the most sensitive input because its charge is 2.4 times the VaR charge. A
 single bad day barely registers: previous-day VaR sets the charge only if it exceeds 3.65
 times the 60-day average.
+
+## CET1 ratio check (query a8)
+
+CET1 / total RWA must reproduce both ratios Bank of America filed, or the rebuild stops.
+
+| Quarter | CET1 ($bn) | Standardized: filed | recomputed | Advanced: filed | recomputed | Binding | Result |
+|---|---:|---:|---:|---:|---:|---|---|
+| Q4 2024 | 201.1 | 11.8581% | 11.8581% | 13.4964% | 13.4964% | standardized | ties |
+| Q1 2025 | 201.2 | 11.7577% | 11.7577% | 13.2890% | 13.2890% | standardized | ties |
+| Q2 2025 | 201.2 | 11.5085% | 11.5085% | 13.0133% | 13.0133% | standardized | ties |
+| Q3 2025 | 202.9 | 11.5866% | 11.5866% | 13.1214% | 13.1214% | standardized | ties |
+| Q4 2025 | 201.4 | 11.3602% | 11.3602% | 12.8285% | 12.8285% | standardized | ties |
+| Q1 2026 | 199.7 | 11.2306% | 11.2306% | 12.5280% | 12.5280% | standardized | ties |
+| Q2 2026 | 201.6 | 11.2477% | 11.2477% | 12.5004% | 12.5004% | standardized | ties |
+| Q3 2026 | 198.4 | 10.8963% | 10.8963% | 12.0429% | 12.0429% | standardized | ties |
+
+CET1 is BHCWP859 (Schedule HC-R item 19, column B, the column Bank of America files). Total RWA is
+BHCAA223 (standardized) and BHCWA223 (advanced); the filed ratios are BHCAP793 and BHCWP793.
 
 ## Backtesting check (query a5)
 
@@ -88,9 +115,9 @@ left out: the data starts in Q4 2024, so they have fewer than four quarters behi
 | Q2 2026 | 0.0 | 0 |
 | Q3 2026 | 0.5 | 513 |
 
-Bank of America's Y-9C amounts are in thousands but rounded to the nearest $1 million, so gaps up to $0.5m are rounding. Q3 2026's $513k is slightly
-more than rounding explains; at 0.0006% of the total it is immaterial, and its cause is not
-traced.
+Bank of America's Y-9C amounts are in thousands but rounded to the nearest $1 million, so gaps
+up to $0.5m are rounding. Q3 2026's $513k is slightly more than rounding explains; at 0.0006% of
+the total it is immaterial, and its cause is not traced.
 
 ## Controls
 
@@ -103,6 +130,10 @@ traced.
   (query a4).
 - The four-quarter count of backtesting exceptions (M.15) gives the filed multiplier (line 3)
   in every quarter with four quarters of data (query a5).
+- CET1 / total RWA reproduces both filed CET1 ratios to four decimals in every quarter (query a8).
+- The rebuild stops if a5 or a8 returns CHECK in any quarter.
+- tests/ covers the FFIEC 102 recompute, both file readers, the CET1 tie-out, and the multiplier
+  3.00 scenario against a hand calculation.
 
 ## Outputs
 
@@ -111,7 +142,8 @@ traced.
   file and row each value came from.
 - reports/rebuild_log.txt: the full output of the last rebuild, every check and query result.
 - sql/queries/: a1 quarterly pivot, a2 capital stack, a3 multiplier at 3.00, a4 tie to the
-  Y-9C, a5 backtesting check, a6 what-if scenarios, a7 the CSV export.
+  Y-9C, a5 backtesting check, a6 what-if scenarios with the CET1 effect, a7 the CSV export,
+  a8 CET1 ratio check.
 
 ## Data
 
@@ -128,6 +160,7 @@ config/ffiec102_lines.csv.
     createdb market_risk_lab
     echo "DATABASE_URL=postgresql+psycopg://$USER@localhost:5432/market_risk_lab" > .env
     ./rebuild.sh        # checksums, tables, loads, charts, CSV export, queries; log in reports/
+    python -m pytest -q # reconciliation, loader and CET1 tests
 
 ## Limitations
 
@@ -137,9 +170,10 @@ config/ffiec102_lines.csv.
   approximate if it changed within the 60-day window.
 - Scenarios change one input at a time. In a real stress, volatility, exceptions and the
   multiplier move together.
+- The CET1 columns hold CET1 and all other RWA constant. Trading losses behind a real
+  exception would also reduce CET1.
 - The capital rule finalized on 10 December 2026 (effective 1 January 2028) replaces this
   framework, so today's lines do not project 2028 market RWA.
 - Public data only. Not affiliated with or endorsed by Bank of America.
 
-Built with AI-assisted coding. I designed the checks, ran every step, and every number
-reconciles to the filings.
+Built with AI-assisted coding. I ran every step and recomputed Q3 2026 by hand in Excel.
