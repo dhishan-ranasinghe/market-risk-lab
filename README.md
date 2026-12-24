@@ -4,8 +4,10 @@ Rebuilds Bank of America's market risk-weighted assets (RWA) from eight quarters
 FFIEC 102 filings (Q4 2024 to Q3 2026), reconciles every quarter, and shows what drives the
 total and how it responds to shocks. Python, SQL and PostgreSQL.
 
-**On this page:** [findings](#findings-30-september-2026) | [slides](#slides-draft) |
-[one-page note](#one-page-note-draft) | [product-to-capital map](#product-to-capital-map-draft)
+**On this page:** [findings](#findings-30-september-2026) |
+[VaR and ES bell curve](#var-and-expected-shortfall-on-a-normal-curve-q3-2026) |
+[slides](#slides-draft) | [one-page note](#one-page-note-draft) |
+[product-to-capital map](#product-to-capital-map-draft)
 
 ## Findings (30 September 2026)
 
@@ -106,6 +108,39 @@ BHCAA223 (standardized) and BHCWA223 (advanced); the filed ratios are BHCAP793 a
 A correct 99% model expects about 2.5 exceptions in 250 business days. Q4 2024 to Q2 2025 are
 left out: the data starts in Q4 2024, so they have fewer than four quarters behind them.
 
+## VaR and expected shortfall on a normal curve (Q3 2026)
+
+![VaR and expected shortfall on a normal curve](reports/figures/04_var_es_bell_curve.png)
+
+*Draft: the script and test for this chart are not in the repository yet, so `./rebuild.sh` does
+not redraw it.*
+
+Only the 99% VaR is Bank of America's number: $162.6m, a 10-business-day loss averaged over 60
+business days (line 2). Everything else is my estimate, assuming losses follow a normal curve with
+a mean of zero. Expected shortfall (ES) is the average loss beyond VaR.
+
+| $ millions | 97.5% confidence | 99% confidence |
+|---|---:|---:|
+| σ = filed 99% VaR / 2.3263 | 162.6 / 2.3263 = 69.9 | 69.9 |
+| VaR = z x σ | 1.960 x 69.9 = 137.0 | **162.6 (filed)** |
+| ES = σ x height of the curve at VaR / red area | 69.9 x 0.05845 / 0.025 = 163.4 | 69.9 x 0.02665 / 0.01 = 186.3 |
+
+- **97.5% ES and 99% VaR are almost the same loss on this curve**, 163.4 against 162.6. The 2028
+  rule's models-based measure uses 97.5% ES in place of 99% VaR
+  ([final rule](https://www.federalreserve.gov/aboutthefed/boardmeetings/files/frn-risk-based-capital-20261210.pdf),
+  p. 1267), so with normal losses that change alone barely moves the number.
+- **Real losses were bigger than the curve expects.** On the curve, the average loss beyond 99% VaR
+  is 1.15 x VaR. In Q3 2026 three of the four exceptions were 1.66, 1.52 and 1.39 x that day's VaR
+  (M.16 to M.18, read from the raw file).
+- **The bank does not use this curve.** Its VaR model uses historical simulation on three years of
+  data and an ES method equivalent to a 99% confidence level
+  ([Q3 2026 press release](https://investor.bankofamerica.com/regulatory-and-other-filings/select-sec-filings/content/0000070858-26-000481/0000070858-26-000481.pdf),
+  p. 6).
+- **Holding period check:** the same page gives an average one-day VaR of $51m. Times √10 that is
+  $161m, close to the 10-day $162.6m, although the two cover different sets of positions.
+- These are not 2028 capital figures: that measure also uses a stress period and longer horizons
+  for less liquid risks.
+
 ## Reconciliation (loader and query a4)
 
 | Quarter | Line 55: filed minus recomputed ($k) | Line 55 minus FR Y-9C BHCKS581 ($k) |
@@ -151,7 +186,7 @@ All three are shown in full at the end of this page. The files are in docs/:
 
 ## Outputs
 
-- reports/figures/: the three charts above.
+- reports/figures/: the four charts above. The rebuild redraws the first three.
 - reports/ffiec102_bofa_8q.csv: every FFIEC 102 line used, for all eight quarters, with the
   file and row each value came from.
 - reports/rebuild_log.txt: the full output of the last rebuild, every check and query result.
@@ -178,7 +213,7 @@ config/ffiec102_lines.csv.
 
 ## Limitations
 
-- The FFIEC 102 gives quarterly figures only. Daily P&L and one-day VaR are not public, so
+- The FFIEC 102 gives quarterly figures only. Day-by-day P&L and VaR are not public, so
   backtesting exceptions are taken as filed, and four quarters stand in for 250 business days.
 - M.7-M.11 are filed with the multiplier; dividing by the quarter-end multiplier is
   approximate if it changed within the 60-day window.
