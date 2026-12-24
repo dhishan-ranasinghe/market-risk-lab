@@ -1,5 +1,15 @@
 ![market-risk-lab](docs/header.png)
 
+<p align="center">
+  <img alt="Python 3.12+" src="https://img.shields.io/badge/Python-3.12%2B-3776AB?logo=python&logoColor=white">
+  <img alt="PostgreSQL" src="https://img.shields.io/badge/PostgreSQL-4169E1?logo=postgresql&logoColor=white">
+  <img alt="pandas" src="https://img.shields.io/badge/pandas-150458?logo=pandas&logoColor=white">
+  <img alt="pytest" src="https://img.shields.io/badge/tested_with-pytest-0A9EDC?logo=pytest&logoColor=white">
+  <img alt="Data" src="https://img.shields.io/badge/data-FFIEC_102_%C2%B7_FR_Y--9C-0B1A33">
+  <img alt="Project B" src="https://img.shields.io/badge/Project_B-in_progress-F2A33A">
+  <img alt="License" src="https://img.shields.io/badge/license-all_rights_reserved-lightgrey">
+</p>
+
 # market-risk-lab: what drives Bank of America's market-risk capital
 
 Rebuilds Bank of America's market risk-weighted assets (RWA) from eight quarters of its
