@@ -543,3 +543,11 @@ The FFIEC 102 line numbers here describe today's rule only.
   31 July 2026.
 
 Public data only. Not affiliated with or endorsed by Bank of America.
+
+## Copyright and use
+
+© 2026 Dhishan Ranasinghe. All rights reserved. Published for viewing and
+evaluation only: no licence is granted to copy, modify, redistribute or present
+any part of this work as your own. See [LICENSE](LICENSE). The source data are
+public filings and belong to their publishers. Independent analysis; not
+affiliated with or endorsed by Bank of America.

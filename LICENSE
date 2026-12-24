@@ -1,0 +1,27 @@
+Copyright (c) 2026 Dhishan Ranasinghe. All rights reserved.
+
+This repository (code, SQL, documentation, charts, slides and notes) is the
+work of Dhishan Ranasinghe. It is published for viewing only, so that
+employers and reviewers can evaluate it.
+
+No licence is granted. Without the author's prior written permission, you may
+not copy, reproduce, modify, distribute, publish or sublicense this work or
+any part of it, or present it as your own, including in job applications,
+interviews, coursework or publications.
+
+GitHub's Terms of Service allow anyone to view and fork a public repository
+on GitHub. That does not grant permission to reuse this work anywhere else.
+
+Short quotations with clear attribution and a link to this repository are
+welcome for commentary and discussion.
+
+Data: the source data are public regulatory filings (FFIEC 102 and FR Y-9C,
+from the FFIEC National Information Center) and FRED series. They belong to
+their publishers and remain subject to their terms. This notice covers only
+the author's own analysis, code and materials.
+
+Disclaimer: independent analysis of public data. Not affiliated with or
+endorsed by Bank of America or any other institution named. Not investment
+advice. Provided "as is", without warranty of any kind.
+
+Permission requests: linkedin.com/in/ruhunage-pramudhitha-dhishan-ranasinghe-91170aa0
