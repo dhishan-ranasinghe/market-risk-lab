@@ -1,3 +1,5 @@
+![market-risk-lab](docs/header.png)
+
 # market-risk-lab: what drives Bank of America's market-risk capital
 
 Rebuilds Bank of America's market risk-weighted assets (RWA) from eight quarters of its
