@@ -21,9 +21,10 @@ total and how it responds to shocks. Python, SQL and PostgreSQL.
   standardized approach, which is the lower of the two filed ratios and so the binding one.
 - From Q4 2024, market RWA rose $15.3bn, $12.8bn of it from specific risk. The VaR charge was
   flat: average VaR fell about 19% while the multiplier rose about 22%.
-- **The stressed VaR window moved.** Its start date (M.19) changed five times in eight
-  quarters, between dates in 2019 and in late 2007 or early 2008; since Q1 2026 it has been
-  25 March 2008.
+- **The stressed VaR window keeps moving.** Between quarter-ends its start date (M.19) changed
+  five times, between dates in 2019 and in late 2007 or early 2008. The last three quarter-ends
+  show 25 March 2008, but the filing also reports seven changes within the 12 weeks to
+  30 September 2026 (M.20, read from the raw file).
 
 ![Market RWA by component](reports/figures/01_market_rwa_by_component.png)
 
@@ -135,6 +136,14 @@ the total it is immaterial, and its cause is not traced.
 - tests/ covers the FFIEC 102 recompute, both file readers, the CET1 tie-out, and the multiplier
   3.00 scenario against a hand calculation.
 
+## Documents (drafts)
+
+- [Product-to-capital map](docs/product_to_capital_map.md): eight trading products, the FFIEC 102
+  lines each one hits today, and what the 2028 rule changes, with page references.
+- [One-page note](docs/one_page_note.md): the findings, how they are checked, and what they are not.
+- [Three slides](docs/slides.pdf): what drives market RWA, what the multiplier step costs in CET1
+  ratio, and how each number is checked.
+
 ## Outputs
 
 - reports/figures/: the three charts above.
@@ -176,4 +185,4 @@ config/ffiec102_lines.csv.
   framework, so today's lines do not project 2028 market RWA.
 - Public data only. Not affiliated with or endorsed by Bank of America.
 
-Built with AI-assisted coding. I ran every step and recomputed Q3 2026 by hand in Excel.
+Built with AI-assisted coding and drafting. I ran every step and recomputed Q3 2026 by hand in Excel.
