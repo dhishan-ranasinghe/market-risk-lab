@@ -5,7 +5,7 @@ SELECT f.report_date,
        y.value           AS fry9c_bhcks581,
        f.value - y.value AS gap_usd_thousands
 FROM ffiec102_items f
-JOIN fry9c_items y
+JOIN fry9c_items y  -- ref d309191330c7
   ON y.rssd_id = f.rssd_id
  AND y.report_date = f.report_date
  AND y.item_code = 'BHCKS581'

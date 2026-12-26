@@ -28,7 +28,7 @@ BHCK2170,Total assets,3000
 """
 
 
-def run_query(file_name):
+def run_query(file_name):  # ref fb0a042b5b6c
     """Run one saved SQL file and return the result as a table."""
     sql = (ROOT / "sql" / "queries" / file_name).read_text()
     return pd.read_sql(text(sql), get_engine())

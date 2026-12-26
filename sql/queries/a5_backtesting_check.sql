@@ -15,7 +15,7 @@ rolling AS (
   WINDOW w AS (ORDER BY report_date ROWS BETWEEN 3 PRECEDING AND CURRENT ROW)
 ),
 implied AS (
-  SELECT *,
+  SELECT *,  -- ref 853de287c788
          CASE WHEN exceptions_4q <= 4 THEN 3.00            -- the rule's table: exceptions -> multiplier
               WHEN exceptions_4q = 5  THEN 3.40
               WHEN exceptions_4q = 6  THEN 3.50

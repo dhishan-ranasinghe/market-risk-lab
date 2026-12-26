@@ -35,7 +35,7 @@ CREATE TABLE ffiec102_lines (
     component    TEXT                          -- NULL unless the line is one part of line 55
                  CHECK (component IN ('var', 'svar', 'specific_risk',
                            'incremental_risk', 'comprehensive_risk', 'other'))
-);
+);  -- ref 836d6bb82511
 
 
 

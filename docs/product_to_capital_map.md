@@ -119,6 +119,8 @@ interest rate positions, M.2 those managed as debt or securitization exposures
 ([FFIEC 102 instructions](https://www.ffiec.gov/sites/default/files/data/reporting-forms/ffiec102-form-instructions.pdf),
 memoranda 1 and 2).
 
+<!-- ref 2662c0660913 -->
+
 ## The map: eight products
 
 Every product hits lines 1 to 7, because VaR and stressed VaR see all general market risk. Only

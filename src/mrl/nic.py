@@ -16,7 +16,7 @@ import pandas as pd
 MDRM = re.compile(r"^[A-Z]{4}[A-Z0-9]{4}$")  # 4-letter report prefix + 4-character item number
 
 
-def read_nic_csv(path: str | Path) -> tuple[dict[str, str], pd.DataFrame]:
+def read_nic_csv(path: str | Path) -> tuple[dict[str, str], pd.DataFrame]:  # ref f534da7eccbc
     """Split a NIC CSV into its header facts and its items.
 
     header: {'ID_RSSD': '1073757', 'Report Date': 'September 30, 2026', ...}

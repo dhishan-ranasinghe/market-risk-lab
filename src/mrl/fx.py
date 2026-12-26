@@ -16,7 +16,7 @@ RAW_FILE = ROOT / "data" / "raw" / "DEXJPUS_20261223.csv"  # frozen: change it o
 START = "2004-01-01"  # 2004 and 2005 are warm-up; the backtest starts in January 2006
 
 
-def read_rates(path):
+def read_rates(path):  # ref 404aaa64bfd7
     """Return one row per day that has a rate, from START onwards."""
     raw = pd.read_csv(path, parse_dates=["observation_date"])
     raw = raw.rename(columns={"observation_date": "obs_date", "DEXJPUS": "rate"})

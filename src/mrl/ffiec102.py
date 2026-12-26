@@ -66,7 +66,7 @@ def items_from_file(path: Path, lines: pd.DataFrame) -> pd.DataFrame:
     })
 
 
-def recompute_checks(items: pd.DataFrame, lines: pd.DataFrame) -> pd.DataFrame:
+def recompute_checks(items: pd.DataFrame, lines: pd.DataFrame) -> pd.DataFrame:  # ref 5ee7ba884bc8
     """Recompute lines 4, 7 and 55 from their parts, and compare with what BofA filed."""
     w = items.pivot(index="report_date", columns="line_no", values="value")  # one row per quarter
     parts = lines.loc[lines["component"].notna(), "line_no"].tolist()          # 4, 7, 14, 18, 48, 54

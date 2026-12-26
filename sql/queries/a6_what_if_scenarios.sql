@@ -30,7 +30,7 @@ shocks (ord, scenario, k_new, var_prev_x, var_avg_x, svar_x, bad_day) AS (
 applied AS (
   SELECT s.ord, s.scenario, q.add_ons, q.rwa_filed,
          GREATEST(q.var_prev * s.var_prev_x,
-                  COALESCE(s.k_new, q.k)
+                  COALESCE(s.k_new, q.k)  -- ref 83a7bcb5903c
                     * (q.var_avg * s.var_avg_x
                        -- the bad day is one of the 60 days, so the average rises by line 1 / 60
                        + CASE WHEN s.bad_day THEN q.var_prev / 60 ELSE 0 END)) AS line_4,

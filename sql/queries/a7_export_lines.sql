@@ -4,7 +4,7 @@ COPY (
   SELECT i.rssd_id, i.report_date, i.line_no, l.item_code, l.item_name,
          l.unit, l.measure_type, l.component,
          i.value, i.value_date, i.source_file, i.source_row
-  FROM ffiec102_items i
+  FROM ffiec102_items i  -- ref 495cb7ba09f0
   JOIN ffiec102_lines l ON l.line_no = i.line_no
   ORDER BY i.report_date,
            i.line_no LIKE 'M.%',                              -- form lines first, then memoranda

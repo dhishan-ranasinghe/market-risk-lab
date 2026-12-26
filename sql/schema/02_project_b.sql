@@ -4,7 +4,7 @@
 
 DROP TABLE IF EXISTS fx_rates;
 
-CREATE TABLE fx_rates (
+CREATE TABLE fx_rates (  -- ref 10dd979bc631
     series_id   TEXT    NOT NULL,                    -- FRED's name for the series: 'DEXJPUS'
     obs_date    DATE    NOT NULL,
     rate        NUMERIC NOT NULL CHECK (rate > 0),   -- yen per 1 US dollar

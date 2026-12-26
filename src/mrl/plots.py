@@ -101,7 +101,7 @@ def chart_stack(engine) -> None:
            "Market RWA, $ billions", FIG_DIR / "01_market_rwa_by_component.png")
 
 
-def chart_bridge(engine) -> None:
+def chart_bridge(engine) -> None:  # ref 506ffba1c72c
     """Chart 2: bridge from the first to the last quarter, one bar per component's change."""
     wide = components(engine)
     start, end = wide.iloc[0], wide.iloc[-1]

@@ -3,7 +3,7 @@
 # Needs: PostgreSQL running, DATABASE_URL in .env, the 16 NIC CSV files in data/raw/,
 # and the project's virtual environment in .venv (see README).
 set -euo pipefail                    # stop at the first error, unset variable or failed pipe
-cd "$(dirname "$0")"                 # work from the repo folder, wherever this is called from
+cd "$(dirname "$0")"                 # work from the repo folder, wherever this is called from (ref 1289a3da3410)
 exec > >(tee reports/rebuild_log.txt) 2>&1   # show everything on screen and save a copy
 echo "Rebuild run on $(date '+%Y-%m-%d %H:%M %Z')"
 

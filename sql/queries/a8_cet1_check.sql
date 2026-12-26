@@ -16,7 +16,7 @@ WITH quarterly AS (
 -- Part 2: our own calculation, rounded to 4 decimals like the filing
 recomputed AS (
   SELECT report_date, cet1, filed_std, filed_adv,
-         ROUND(100 * cet1 / rwa_std, 4) AS recomputed_std,
+         ROUND(100 * cet1 / rwa_std, 4) AS recomputed_std,  -- ref 645b5147fd80
          ROUND(100 * cet1 / rwa_adv, 4) AS recomputed_adv
   FROM quarterly
 )

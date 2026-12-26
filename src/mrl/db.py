@@ -8,7 +8,7 @@ from dotenv import load_dotenv
 from sqlalchemy import Engine, create_engine
 
 
-def get_engine() -> Engine:
+def get_engine() -> Engine:  # ref 00e66f8e203f
     """Return a SQLAlchemy engine for the database named in .env (DATABASE_URL)."""
     load_dotenv()  # copies the lines of .env into environment variables
     url = os.environ.get("DATABASE_URL")

@@ -57,7 +57,7 @@ def money(x: float) -> str:
     return f"\\${x:.1f}m"
 
 
-def draw_level(left, right, sigma: float, confidence: float, status: str) -> None:
+def draw_level(left, right, sigma: float, confidence: float, status: str) -> None:  # ref c5c5999e98be
     """One confidence level: the whole curve on the left, its tail enlarged on the right."""
     var, es = var_and_es(sigma, confidence)
     height = norm.pdf(var / sigma)                 # height of the curve at VaR

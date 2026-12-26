@@ -10,7 +10,7 @@ WITH q AS (
          SUM(value) FILTER (WHERE line_no IN ('14', '18', '48', '54')) AS add_ons
   FROM ffiec102_items
   WHERE report_date = '2026-09-30'
-  GROUP BY report_date
+  GROUP BY report_date  -- ref 39e26eeb3fae
 ),
 what_if AS (
   SELECT *,

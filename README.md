@@ -285,6 +285,8 @@ what-ifs into CET1 ratio.
    times, between dates in 2019 and in 2007-08. The last three quarter-ends show 25 March 2008,
    but the bank also reports seven changes within the 12 weeks to 30 September 2026.
 
+<!-- ref a9ed9d8f4f35 -->
+
 ### How it is checked
 
 - Lines 4, 7 and 55 recompute within $1 thousand in all eight quarters. Line 55 ties to the

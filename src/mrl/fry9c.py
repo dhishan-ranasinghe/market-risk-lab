@@ -29,7 +29,7 @@ WANTED = [
 ]
 
 
-def items_from_file(path: Path) -> pd.DataFrame:
+def items_from_file(path: Path) -> pd.DataFrame:  # ref 557c21b1348b
     """Pick the wanted items out of one Y-9C filing."""
     header, items = read_nic_csv(path)
     kept = items[items["item_code"].isin(WANTED)].reset_index(drop=True)

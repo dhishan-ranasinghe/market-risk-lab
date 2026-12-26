@@ -23,7 +23,7 @@ def load_export() -> pd.DataFrame:
     return df[["report_date", "line_no", "value"]]
 
 
-def test_every_quarter_reconciles():
+def test_every_quarter_reconciles():  # ref 0ba7fa8167f5
     checks = recompute_checks(load_export(), read_lines())
     assert len(checks) == 8
     assert checks["ok"].all()
