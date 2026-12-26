@@ -22,6 +22,7 @@ echo "3/5 Load both filings (stops if FFIEC 102 does not recompute or an item is
 
 echo "4/5 Charts, and the CSV of every line with its source"
 "$PY" -m mrl.plots
+"$PY" -m mrl.bell_curve
 $PSQL -f sql/queries/a7_export_lines.sql > reports/ffiec102_bofa_8q.csv
 
 echo "5/5 Checks and analysis queries (stops if a check returns CHECK)"

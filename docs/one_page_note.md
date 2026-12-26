@@ -1,6 +1,6 @@
 # Bank of America market-risk capital from public filings: one-page note
 
-*Draft, 23 December 2026. Dhishan Ranasinghe.*
+*23 December 2026. Dhishan Ranasinghe.*
 
 I rebuilt Bank of America's market risk-weighted assets (RWA) for eight quarters, Q4 2024 to
 Q3 2026, from its public FFIEC 102 filings. Every quarter recomputes from its parts and ties to
@@ -39,7 +39,7 @@ what-ifs into CET1 ratio.
   yet traced.
 - The exception count gives the filed multiplier in all five testable quarters, and CET1 over
   total RWA reproduces both filed CET1 ratios to four decimals.
-- One command rebuilds everything from checksummed raw files and stops on any failed check. Seven
+- One command rebuilds everything from checksummed raw files and stops on any failed check. Ten
   automated tests include the 3.00 multiplier case against a hand calculation.
 
 ## What it is not
@@ -57,7 +57,7 @@ what-ifs into CET1 ratio.
 FFIEC 102 and FR Y-9C from the
 [FFIEC National Information Center](https://www.ffiec.gov/npw). Figures are from this repository
 at commit 3c2a49e: the [README](../README.md), the
-[rebuild log](../reports/rebuild_log.txt) of 18 December 2026 and a
+[rebuild log](../reports/rebuild_log.txt) and a
 [CSV of the lines used](../reports/ffiec102_bofa_8q.csv) with their source rows. The count of
 stress-window changes (memoranda item 20) comes from the raw filing and is not in the CSV. 2028
 rules: [Federal Reserve release](https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261210a.htm)

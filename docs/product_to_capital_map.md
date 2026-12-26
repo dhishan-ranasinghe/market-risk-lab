@@ -1,6 +1,6 @@
 # Product-to-capital map: Bank of America's market risk, today and from 2028
 
-*Draft, 23 December 2026. Dhishan Ranasinghe.*
+*23 December 2026. Dhishan Ranasinghe.*
 
 For eight trading products, this page shows what moves each one, which FFIEC 102 lines it hits
 today, what replaces those lines under the 2028 rule, and what counterparty capital it adds

@@ -18,8 +18,8 @@ total and how it responds to shocks. Python, SQL and PostgreSQL.
 
 **On this page:** [findings](#findings-30-september-2026) |
 [VaR and ES bell curve](#var-and-expected-shortfall-on-a-normal-curve-q3-2026) |
-[slides](#slides-draft) | [one-page note](#one-page-note-draft) |
-[product-to-capital map](#product-to-capital-map-draft)
+[slides](#slides) | [one-page note](#one-page-note) |
+[product-to-capital map](#product-to-capital-map)
 
 ## Findings (30 September 2026)
 
@@ -124,9 +124,6 @@ left out: the data starts in Q4 2024, so they have fewer than four quarters behi
 
 ![VaR and expected shortfall on a normal curve](reports/figures/04_var_es_bell_curve.png)
 
-*Draft: the script and test for this chart are not in the repository yet, so `./rebuild.sh` does
-not redraw it.*
-
 Only the 99% VaR is Bank of America's number: $162.6m, a 10-business-day loss averaged over 60
 business days (line 2). Everything else is my estimate, assuming losses follow a normal curve with
 a mean of zero. Expected shortfall (ES) is the average loss beyond VaR.
@@ -183,10 +180,11 @@ the total it is immaterial, and its cause is not traced.
   in every quarter with four quarters of data (query a5).
 - CET1 / total RWA reproduces both filed CET1 ratios to four decimals in every quarter (query a8).
 - The rebuild stops if a5 or a8 returns CHECK in any quarter.
-- tests/ covers the FFIEC 102 recompute, both file readers, the CET1 tie-out, and the multiplier
-  3.00 scenario against a hand calculation.
+- tests/ covers the FFIEC 102 recompute, both file readers and the CET1 tie-out. It compares the
+  multiplier 3.00 scenario with a hand calculation, and the bell curve estimates with the table
+  above and with the definition of ES.
 
-## Documents (drafts)
+## Documents
 
 All three are shown in full at the end of this page. The files are in docs/:
 
@@ -198,7 +196,7 @@ All three are shown in full at the end of this page. The files are in docs/:
 
 ## Outputs
 
-- reports/figures/: the four charts above. The rebuild redraws the first three.
+- reports/figures/: the four charts above.
 - reports/ffiec102_bofa_8q.csv: every FFIEC 102 line used, for all eight quarters, with the
   file and row each value came from.
 - reports/rebuild_log.txt: the full output of the last rebuild, every check and query result.
@@ -221,7 +219,7 @@ config/ffiec102_lines.csv.
     createdb market_risk_lab
     echo "DATABASE_URL=postgresql+psycopg://$USER@localhost:5432/market_risk_lab" > .env
     ./rebuild.sh        # checksums, tables, loads, charts, CSV export, queries; log in reports/
-    python -m pytest -q # reconciliation, loader and CET1 tests
+    python -m pytest -q # reconciliation, loader, CET1 and bell curve tests
 
 ## Limitations
 
@@ -241,7 +239,7 @@ Built with AI-assisted coding and drafting. I ran every step and recomputed Q3 2
 
 ---
 
-## Slides (draft)
+## Slides
 
 The same three slides as [docs/slides.pdf](docs/slides.pdf). Click one to enlarge it.
 
@@ -251,11 +249,11 @@ The same three slides as [docs/slides.pdf](docs/slides.pdf). Click one to enlarg
 
 ![Slide 3: each quarter recomputes and ties to the filings; three questions I would take further](docs/slide_3.png)
 
-## One-page note (draft)
+## One-page note
 
 The same text as [docs/one_page_note.md](docs/one_page_note.md).
 
-*Draft, 23 December 2026. Dhishan Ranasinghe.*
+*23 December 2026. Dhishan Ranasinghe.*
 
 I rebuilt Bank of America's market risk-weighted assets (RWA) for eight quarters, Q4 2024 to
 Q3 2026, from its public FFIEC 102 filings. Every quarter recomputes from its parts and ties to
@@ -294,7 +292,7 @@ what-ifs into CET1 ratio.
   yet traced.
 - The exception count gives the filed multiplier in all five testable quarters, and CET1 over
   total RWA reproduces both filed CET1 ratios to four decimals.
-- One command rebuilds everything from checksummed raw files and stops on any failed check. Seven
+- One command rebuilds everything from checksummed raw files and stops on any failed check. Ten
   automated tests include the 3.00 multiplier case against a hand calculation.
 
 ### What it is not
@@ -312,18 +310,18 @@ what-ifs into CET1 ratio.
 FFIEC 102 and FR Y-9C from the
 [FFIEC National Information Center](https://www.ffiec.gov/npw). Figures are from this repository
 at commit 3c2a49e: the [findings above](#findings-30-september-2026), the
-[rebuild log](reports/rebuild_log.txt) of 18 December 2026 and a
+[rebuild log](reports/rebuild_log.txt) and a
 [CSV of the lines used](reports/ffiec102_bofa_8q.csv) with their source rows. The count of
 stress-window changes (memoranda item 20) comes from the raw filing and is not in the CSV. 2028
 rules: [Federal Reserve release](https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261210a.htm)
 and [fact sheet](https://www.federalreserve.gov/aboutthefed/boardmeetings/files/fact-sheet-20261210.pdf),
 10 December 2026.
 
-## Product-to-capital map (draft)
+## Product-to-capital map
 
 The same text as [docs/product_to_capital_map.md](docs/product_to_capital_map.md).
 
-*Draft, 23 December 2026. Dhishan Ranasinghe.*
+*23 December 2026. Dhishan Ranasinghe.*
 
 For eight trading products, this map shows what moves each one, which FFIEC 102 lines it hits
 today, what replaces those lines under the 2028 rule, and what counterparty capital it adds

@@ -10,7 +10,7 @@ from mrl.fry9c import items_from_file
 
 ROOT = Path(__file__).resolve().parents[1]
 
-# My calculator answers for the k = 3.00 row, Q3 2026. Replace None with my own numbers.
+# My calculator answers for the k = 3.00 row, Q3 2026.
 HAND_RATIO_CHANGE_BP = 2.7    # 1 decimal
 HAND_CET1_TO_HOLD_BN = -0.49    # 2 decimals, with its sign
 
