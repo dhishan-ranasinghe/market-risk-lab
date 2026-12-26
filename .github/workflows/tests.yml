@@ -1,0 +1,30 @@
+# Runs the tests on GitHub after every push, on a clean machine.
+# Two of the ten tests query PostgreSQL, which needs the raw filings (not in this repo),
+# so they are left out here. ./rebuild.sh followed by pytest runs all ten.
+name: tests
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read        # the job can read the code and nothing else
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install the pinned packages and this project
+        run: |
+          pip install -r requirements.txt
+          pip install -e .
+      - name: Run the eight tests that need no database
+        run: >
+          python -m pytest -q
+          --deselect tests/test_cet1.py::test_3_ratios_tie_in_all_eight_quarters
+          --deselect tests/test_cet1.py::test_4_sql_matches_my_calculator
