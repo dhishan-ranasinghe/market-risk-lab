@@ -1,0 +1,17 @@
+line_no,item_code,item_name,component
+1,MRRRS298,Previous day's VaR,
+2,MRRRS299,60-day average VaR,
+3,MRRRS300,Multiplier (3.00 or higher; set by backtesting),
+4,MRRRS301,VaR charge: greater of line 1 or line 2 x line 3,var
+5,MRRRS302,Most recent stressed VaR,
+6,MRRRS303,Line 3 x 12-week average stressed VaR,
+7,MRRRS304,Stressed VaR charge: greater of line 5 or line 6,svar
+8,MRRRS305,Specific risk add-on: debt,
+9,MRRRS306,Specific risk add-on: equity,
+10,MRRRS307,Specific risk add-on: securitization,
+14,MRRRS311,Specific risk add-ons: lines 8 + 9 + 10,specific_risk
+18,MRRRS315,Incremental risk charge,incremental_risk
+48,MRRRS341,Comprehensive risk charge,comprehensive_risk
+54,MRRRS345,De minimis and additional capital,other
+55,MRRRS581,Market risk-weighted assets,
+M.15,MRRRS362,Backtesting exceptions in the quarter,

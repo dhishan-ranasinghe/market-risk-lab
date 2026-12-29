@@ -1,6 +1,6 @@
 # Runs the tests on GitHub after every push, on a clean machine.
-# Two of the ten tests query PostgreSQL, which needs the raw filings (not in this repo),
-# so they are left out here. ./rebuild.sh followed by pytest runs all ten.
+# Five of the eighteen tests query PostgreSQL, which needs the raw filings (not in this repo),
+# so they are left out here. ./rebuild.sh followed by pytest runs all eighteen.
 name: tests
 
 on:
@@ -23,8 +23,9 @@ jobs:
         run: |
           pip install -r requirements.txt
           pip install -e .
-      - name: Run the eight tests that need no database
+      - name: Run the thirteen tests that need no database
         run: >
           python -m pytest -q
+          --ignore tests/test_peers_sql.py
           --deselect tests/test_cet1.py::test_3_ratios_tie_in_all_eight_quarters
           --deselect tests/test_cet1.py::test_4_sql_matches_my_calculator

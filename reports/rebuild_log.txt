@@ -1,7 +1,7 @@
-Rebuild run on 2026-12-26 12:44 EST
+Rebuild run on 2026-12-29 11:35 EST
 1/5 Raw files match their SHA-256 checksums (stops if any file changed)
 2/5 Recreate the tables
-3/5 Load both filings (stops if FFIEC 102 does not recompute or an item is missing)
+3/5 Load the filings (stops if FFIEC 102 does not recompute or an item is missing)
              gap_4 gap_7 gap_55    ok
 report_date                          
 2024-12-31    0.00     0    0.0  True
@@ -14,12 +14,39 @@ report_date
 2026-09-30   -0.35     0    0.5  True
 Loaded 256 rows: 8 quarters x 32 lines
 Loaded 48 rows: 8 quarters x 6 items
+           bank gap_4 gap_7 gap_14  gap_55  unit   ok
+ JPMorgan Chase  0.00     0      0     0.0     1 True
+            PNC  1.00     0      0    -9.0     1 True
+Bank of America -0.35     0      0     0.5     1 True
+         Truist  0.00     0      0     0.5     1 True
+   State Street  0.00     0      0     0.0  1000 True
+   U.S. Bancorp  0.00     0      0 -5000.0  1000 True
+    Wells Fargo  0.00     0      0     0.5     1 True
+      Citigroup  0.00     0      0     0.5     1 True
+ Morgan Stanley  0.00     0      0     0.5     1 True
+  Goldman Sachs -0.80     0      0    10.0     1 True
+            BNY  0.00     0      0     3.0     1 True
+Loaded 176 rows: 11 banks x 16 lines
 4/5 Charts, and the CSV of every line with its source
 Wrote reports/figures/01_market_rwa_by_component.png
 Wrote reports/figures/02_bridge_q4_2024_to_q3_2026.png
 Wrote reports/figures/03_var_by_risk_factor.png
 $ millions: sigma 69.9, 97.5% VaR 137.0 and ES 163.4, 99% VaR 162.6 (filed) and ES 186.3
 Wrote reports/figures/04_var_es_bell_curve.png
+group            Everything else  Specific-risk add-ons  VaR and stressed VaR, where the multiplier applies
+bank                                                                                                       
+Goldman Sachs               11.7                   15.7                                                72.6
+JPMorgan Chase              18.5                   60.4                                                21.2
+Bank of America             12.7                   58.7                                                28.6
+Morgan Stanley              10.1                   52.1                                                37.9
+Wells Fargo                 17.2                   49.7                                                33.0
+Citigroup                   30.5                   43.0                                                26.5
+Truist                       0.0                   60.6                                                39.4
+PNC                          0.0                   29.2                                                70.8
+BNY                          0.2                   39.3                                                60.5
+U.S. Bancorp                 0.0                   67.5                                                32.6
+State Street                 0.0                    0.6                                                99.4
+Wrote reports/figures/05_peers_capital_stack.png
 5/5 Checks and analysis queries (stops if a check returns CHECK)
 == sql/queries/a1_pivot_multiplier_exceptions.sql
  report_date | multiplier | exceptions_in_quarter | market_rwa_usd_thousands 
@@ -95,4 +122,104 @@ Wrote reports/figures/04_var_es_bell_curve.png
  2026-06-30  |   201.6 |   11.2477 |        11.2477 |   12.5004 |        12.5004 | standardized | ties
  2026-09-30  |   198.4 |   10.8963 |        10.8963 |   12.0429 |        12.0429 | standardized | ties
 (8 rows)
+== sql/queries/c1_bank_ranking.sql
+      bank       | multiplier | exceptions_in_quarter | market_rwa_bn | specific_risk_pct | specific_risk_rank 
+-----------------+------------+-----------------------+---------------+-------------------+--------------------
+ Goldman Sachs   |       3.40 |                     1 |         116.4 |              15.7 |                 10
+ JPMorgan Chase  |       3.00 |                     0 |         110.3 |              60.4 |                  3
+ Bank of America |       3.65 |                     4 |          88.6 |              58.7 |                  4
+ Morgan Stanley  |       3.00 |                     1 |          62.0 |              52.1 |                  5
+ Wells Fargo     |       3.00 |                     0 |          50.2 |              49.7 |                  6
+ Citigroup       |       3.00 |                     0 |          48.3 |              43.0 |                  7
+ Truist          |       3.00 |                     0 |           5.0 |              60.6 |                  2
+ PNC             |       3.00 |                     0 |           4.8 |              29.2 |                  9
+ BNY             |       3.00 |                     0 |           4.5 |              39.3 |                  8
+ U.S. Bancorp    |       3.00 |                     0 |           3.8 |              67.5 |                  1
+ State Street    |       3.00 |                     0 |           2.1 |               0.6 |                 11
+(11 rows)
+== sql/queries/c2_bank_capital_stack.sql
+      bank       |     component      | rwa_usd_bn | pct_of_market_rwa 
+-----------------+--------------------+------------+-------------------
+ Bank of America | specific_risk      |      52.03 |              58.7
+ Bank of America | incremental_risk   |       5.64 |               6.4
+ Bank of America | var                |       7.42 |               8.4
+ Bank of America | comprehensive_risk |       1.77 |               2.0
+ Bank of America | other              |       3.82 |               4.3
+ Bank of America | svar               |      17.94 |              20.2
+ BNY             | specific_risk      |       1.76 |              39.3
+ BNY             | incremental_risk   |       0.00 |               0.0
+ BNY             | var                |       0.52 |              11.5
+ BNY             | comprehensive_risk |       0.00 |               0.0
+ BNY             | other              |       0.01 |               0.2
+ BNY             | svar               |       2.19 |              49.0
+ Citigroup       | specific_risk      |      20.73 |              43.0
+ Citigroup       | incremental_risk   |       5.51 |              11.4
+ Citigroup       | var                |       4.41 |               9.1
+ Citigroup       | comprehensive_risk |       1.85 |               3.8
+ Citigroup       | other              |       7.37 |              15.3
+ Citigroup       | svar               |       8.39 |              17.4
+ Goldman Sachs   | specific_risk      |      18.33 |              15.7
+ Goldman Sachs   | incremental_risk   |       9.78 |               8.4
+ Goldman Sachs   | var                |      24.79 |              21.3
+ Goldman Sachs   | comprehensive_risk |       3.58 |               3.1
+ Goldman Sachs   | other              |       0.21 |               0.2
+ Goldman Sachs   | svar               |      59.74 |              51.3
+ JPMorgan Chase  | specific_risk      |      66.60 |              60.4
+ JPMorgan Chase  | incremental_risk   |      13.67 |              12.4
+ JPMorgan Chase  | var                |       7.83 |               7.1
+ JPMorgan Chase  | comprehensive_risk |       3.39 |               3.1
+ JPMorgan Chase  | other              |       3.27 |               3.0
+ JPMorgan Chase  | svar               |      15.59 |              14.1
+ Morgan Stanley  | specific_risk      |      32.30 |              52.1
+ Morgan Stanley  | incremental_risk   |       3.90 |               6.3
+ Morgan Stanley  | var                |       9.47 |              15.3
+ Morgan Stanley  | comprehensive_risk |       1.71 |               2.8
+ Morgan Stanley  | other              |       0.63 |               1.0
+ Morgan Stanley  | svar               |      14.04 |              22.6
+ PNC             | specific_risk      |       1.41 |              29.2
+ PNC             | incremental_risk   |       0.00 |               0.0
+ PNC             | var                |       0.56 |              11.6
+ PNC             | comprehensive_risk |       0.00 |               0.0
+ PNC             | other              |       0.00 |               0.0
+ PNC             | svar               |       2.85 |              59.2
+ State Street    | specific_risk      |       0.01 |               0.6
+ State Street    | incremental_risk   |       0.00 |               0.0
+ State Street    | var                |       0.38 |              17.5
+ State Street    | comprehensive_risk |       0.00 |               0.0
+ State Street    | other              |       0.00 |               0.0
+ State Street    | svar               |       1.75 |              81.9
+ Truist          | specific_risk      |       3.05 |              60.6
+ Truist          | incremental_risk   |       0.00 |               0.0
+ Truist          | var                |       0.38 |               7.5
+ Truist          | comprehensive_risk |       0.00 |               0.0
+ Truist          | other              |       0.00 |               0.0
+ Truist          | svar               |       1.61 |              31.9
+ U.S. Bancorp    | specific_risk      |       2.56 |              67.5
+ U.S. Bancorp    | incremental_risk   |       0.00 |               0.0
+ U.S. Bancorp    | var                |       0.34 |               8.9
+ U.S. Bancorp    | comprehensive_risk |       0.00 |               0.0
+ U.S. Bancorp    | other              |       0.00 |               0.0
+ U.S. Bancorp    | svar               |       0.90 |              23.7
+ Wells Fargo     | specific_risk      |      24.97 |              49.7
+ Wells Fargo     | incremental_risk   |       0.98 |               1.9
+ Wells Fargo     | var                |       2.56 |               5.1
+ Wells Fargo     | comprehensive_risk |       0.00 |               0.0
+ Wells Fargo     | other              |       7.69 |              15.3
+ Wells Fargo     | svar               |      14.04 |              27.9
+(66 rows)
+== sql/queries/c3_multiplier_cost.sql
+      bank       | multiplier | filed_rwa_bn | rwa_bn_if_multiplier_3 | multiplier_cost_bn | cost_pct_of_rwa 
+-----------------+------------+--------------+------------------------+--------------------+-----------------
+ Goldman Sachs   |       3.40 |       116.43 |                 106.49 |               9.95 |             8.5
+ JPMorgan Chase  |       3.00 |       110.34 |                 110.34 |               0.00 |             0.0
+ Bank of America |       3.65 |        88.61 |                  84.10 |               4.52 |             5.1
+ Morgan Stanley  |       3.00 |        62.05 |                  62.05 |               0.00 |             0.0
+ Wells Fargo     |       3.00 |        50.24 |                  50.24 |               0.00 |             0.0
+ Citigroup       |       3.00 |        48.26 |                  48.26 |               0.00 |             0.0
+ Truist          |       3.00 |         5.03 |                   5.03 |               0.00 |             0.0
+ PNC             |       3.00 |         4.82 |                   4.82 |               0.00 |             0.0
+ BNY             |       3.00 |         4.48 |                   4.48 |               0.00 |             0.0
+ U.S. Bancorp    |       3.00 |         3.80 |                   3.80 |               0.00 |             0.0
+ State Street    |       3.00 |         2.14 |                   2.14 |               0.00 |             0.0
+(11 rows)
 Done.
