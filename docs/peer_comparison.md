@@ -64,9 +64,9 @@ calculated from the banks' own public filings.
 - Apart from the exception counts, it covers one quarter, so it shows levels and not trends.
 - It covers eleven large banks, not the whole industry.
 - The filings show how often losses were larger than VaR. They don't say why.
-- The ten peers are not yet tied to a second filing. That is the next step.
-- U.S. Bancorp and State Street file in $ millions, so the check on their totals can miss an error
-  of up to $38 million.
+- The ten peers are not yet tied to a second filing.
+- U.S. Bancorp and State Street file in $ thousands, rounded to the nearest million, so the check on
+  their totals can miss an error of up to $38 million.
 
 ## Where the numbers come from
 
